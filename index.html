@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pied prothétique 3D</title>
+<meta name="claude:search" content="Compte rendu interactif en 3D d'un projet étudiant : un pied prothétique pour enfant imprimé en PLA. Le vrai modèle 3D se forme à partir d'un nuage de points, fléchit au défilement jusqu'à la butée puis jusqu'à quatre fois le poids de l'enfant, et les versions défilent d’un geste. Page sombre de lancement produit, avec essai rejoué, courbes interactives et tous les calculs.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,19 +52,20 @@ html.lock{overflow:hidden}
 #intro .c1{left:max(20px,4vw);top:max(18px,3.5vh)}#intro .c2{right:max(20px,4vw);top:max(18px,3.5vh);text-align:right;animation-delay:.1s}#intro .c3{left:max(20px,4vw);bottom:max(18px,3.5vh);animation-delay:.2s}#intro .c4{right:max(20px,4vw);bottom:max(18px,3.5vh);text-align:right;animation-delay:.3s}
 #intro .amlogo{display:flex;align-items:center;gap:14px;text-transform:none;letter-spacing:0}#intro .amlogo img{height:clamp(48px,7vh,66px);background:#fff;border-radius:14px;padding:9px 13px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#intro .amlogo span{font:600 14px var(--f);color:var(--ink)}
 #intro.zoom{transition:opacity .9s var(--eo) .15s!important;opacity:0;pointer-events:none}#intro.zoom #iprof{transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .9s var(--eo);transform:translate(-50%,-50%) scale(4.5);opacity:0}#intro.zoom .mid,#intro.zoom .corner,#intro.zoom .foot{transition:opacity .45s var(--eo);opacity:0!important}#intro.zoom .gridl{transition:transform 1.1s var(--eo),opacity .8s;transform:perspective(900px) rotateX(58deg) translateY(10%) scale(1.6);opacity:0}
-#iprof{position:absolute;left:50%;top:60%;width:min(560px,74vw);transform:translate(-50%,-50%);overflow:visible}
+#iprof{position:absolute;left:50%;top:58%;width:min(560px,74vw,(42vh - 150px)*3.3);transform:translate(-50%,-50%);overflow:visible}
+#ihop{transform-box:view-box;transform-origin:55px 110px}#ishad{fill:rgba(0,0,0,.45);filter:blur(2px);transform-box:view-box;transform-origin:55px 113px}
 #iprof path{fill:none;stroke:#ffa300;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(255,163,0,.55))}
 #iprof .fill{fill:rgba(128,39,108,.22);stroke:none;filter:none;opacity:0;transition:opacity 1.2s var(--eo)}
 #intro.drawn #iprof .fill{opacity:1}
 #iprof .dim{stroke:rgba(246,238,244,.35);stroke-width:.8;filter:none}#iprof text{font:500 8px var(--f);fill:var(--mute)}
 #intro .mid{position:absolute;left:0;right:0;top:26%;transform:translateY(-50%);text-align:center;pointer-events:none}
-#intro h1{font-size:clamp(52px,9vw,138px);line-height:1.05;padding-bottom:.08em;margin:0;letter-spacing:-.05em}
+#intro h1{font-size:clamp(52px,min(9vw,14vh),138px);line-height:1.05;padding-bottom:.08em;margin:0;letter-spacing:-.05em}
 #intro h1 span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);animation:iup 1s var(--eo) forwards;animation-delay:calc(.9s + var(--i)*45ms)}
 @keyframes iup{to{opacity:1;transform:none}}@keyframes ifade{to{opacity:1}}
 #intro .sub{margin-top:clamp(22px,3.5vh,36px);font:500 clamp(15px,1.6vw,19px) var(--f);color:var(--mute);opacity:0;animation:ifade 1s var(--eo) 1.6s forwards}
 #intro .sub{max-width:none;display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(13px,1.3vw,16px)}#intro .sub b{color:var(--ink);font-weight:600}#intro .sub i{display:block;width:28px;height:2px;background:#ffa300;border-radius:2px}
 #intro .foot{position:absolute;left:50%;bottom:clamp(34px,7vh,72px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
-#intro .ld{display:flex;align-items:center;gap:12px;font:600 13px var(--f);color:var(--mute);font-variant-numeric:tabular-nums;transition:opacity .4s}
+#intro .ld{white-space:nowrap;display:flex;align-items:center;gap:12px;font:600 13px var(--f);color:var(--mute);font-variant-numeric:tabular-nums;transition:opacity .4s}
 #intro .ld i{display:block;width:min(200px,40vw);height:2px;background:#352234;border-radius:2px;overflow:hidden}#intro .ld i b{display:block;height:100%;width:0;background:var(--acc);transition:width .3s var(--eo)}
 #intro.ready .ld{opacity:0}
 #ego{position:relative;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .6s var(--eo),transform .6s var(--eo);background:#80276C;color:#fff;border:0;border-radius:999px;padding:16px 34px;font:600 16px var(--f);cursor:pointer;margin-top:-30px}
@@ -102,7 +104,7 @@ html.lock{overflow:hidden}
 <header id="hero">
 <div id="h3d" aria-label="Modèle 3D du pied final, à faire tourner"><div class="sk" id="hsk"></div></div>
 <div class="ui">
-<div class="rise"><p class="eb" style="margin:0 0 10px">Pied prothétique pour un enfant de 27 kg</p><h1>Il a tenu quatre fois son poids.</h1><p>Une seule pièce en PLA, imprimée en 3D. Du modèle poutre à l'essai sur Instron, avec tous les calculs.</p></div>
+<div class="rise"><p class="eb" style="margin:0 0 10px">Pied prothétique pour un enfant de 27 kg</p><h1>Un pied qui plie sans casser.</h1><p>Une seule pièce en PLA, imprimée en 3D. Du modèle poutre à l'essai sur Instron, avec tous les calculs.</p></div>
 
 </div>
 </header>
@@ -141,13 +143,15 @@ html.lock{overflow:hidden}
 #probleme .q h2{font:700 clamp(40px,7vw,116px)/1.02 var(--d);letter-spacing:-.035em;margin:0}
 #probleme .q h2 .pw{display:inline-block;opacity:.15;transition:opacity .6s var(--eo),color .6s}#probleme .q h2 .pw.on{opacity:1}#probleme .q h2 .pw.y{color:#ffa300}
 </style>
+<style>#rlink{position:fixed;left:max(16px,2vw);top:16px;z-index:60;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#ffa300;color:#140a13;font:600 14.5px var(--f);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(-8px);transition:opacity .5s var(--eo),transform .5s var(--eo),background .2s}#rlink.on{opacity:1;transform:none}#rlink:hover{background:#ffb733}@media(max-width:700px){#rlink{top:10px;left:auto;right:10px;padding:8px 13px;font-size:12.5px}.scl .txt{top:52px!important}#phead{top:52px}}</style>
+<a id="rlink" href="details.html">Rapport détaillé</a>
 <section id="ctx" class="scl"><div class="pin" style="height:640vh"><div class="stk">
 <div class="stage" id="cxstage"><svg id="bal" viewBox="0 0 640 520" aria-label="Balance entre rigidité et souplesse"></svg></div>
 <div class="txt"><p class="eb">Le contexte</p><h2 class="fu">Un pied pour grandir.</h2>
 <div class="steps">
-<div class="st on"><h3>Des enfants amputés en zone de conflit.</h3><p>Le pied de base est pensé pour des enfants amputés dans des zones de conflit. Ils grandissent vite : le pied doit être refait tous les 6 mois. Il doit donc rester simple, imprimable sur place et peu coûteux.</p></div>
+<div class="st on"><h3>Un besoin qui grandit avec l'enfant.</h3><p>Les amputations du membre inférieur reculent dans les pays à hauts revenus mais augmentent dans les pays à revenus modestes. Chez l'enfant, le pied doit en plus être refait à chaque changement de taille. Il doit donc rester simple, imprimable et peu coûteux.</p></div>
 <div class="st"><h3>Trop rigide, il ne restitue rien.</h3><p>Un pied très rigide est stable, mais il ne fléchit pas : il n'emmagasine pas d'énergie et ne la restitue pas à la poussée. L'enfant se fatigue.</p></div>
-<div class="st"><h3>Trop souple, il casse.</h3><p>Notre pied 1 était trop souple : 34,1 mm de flèche à 270 N pour 23 visés, puis la rupture à 297 N au congé.</p></div>
+<div class="st"><h3>Trop souple, il casse.</h3><p>Notre pied 1 était trop souple : 36,3 mm de flèche réelle à 270 N pour 23 visés, puis la rupture à 297 N au congé.</p></div>
 <div class="st"><h3>Trouver l'équilibre.</h3><p>L'objectif : 23 mm de flèche sous 270 N, et tenir 1 080 N, quatre fois le poids de l'enfant. La version avec bec fléchit de 20,8 mm et tient les 1 080 N sans rompre.</p></div>
 </div></div>
 <div class="sbar" aria-hidden="true"><i></i></div>
@@ -185,7 +189,7 @@ html.lock{overflow:hidden}
 <a class="ci up" href="#besoin"><span class="dt">06.10</span><div class="cc"><small>6 octobre</small><b>Cahier des charges</b><span>Bête à cornes, pieuvre, 16 fonctions.</span></div></a>
 <a class="ci dn" href="#versions"><span class="dt">16.10</span><div class="cc"><small>16 octobre</small><b>Oral Bloc 1</b><span>La poutre en L et le choix du PLA.</span></div></a>
 <a class="ci up" href="#mat"><span class="dt">02.11</span><div class="cc"><small>2 novembre</small><b>Le TP Granta</b><span>Sans contrainte imposée, le PLA n'arrive que 9e sur 11.</span></div></a>
-<a class="ci dn" href="#versions"><span class="dt">12.11</span><div class="cc"><small>12 novembre</small><b>Le pied 1 casse</b><span>297 N au congé. On recommence.</span></div></a>
+<a class="ci dn" href="#versions"><span class="dt">12.11</span><div class="cc"><small>12 novembre</small><b>Le pied 1 casse</b><span>Rupture à 297 N au congé. Retour à la conception.</span></div></a>
 <a class="ci up" href="#metro"><span class="dt">02.12</span><div class="cc"><small>2 décembre</small><b>Sur MMT et Abaqus</b><span>Mesurer, puis simuler.</span></div></a>
 <a class="ci dn" href="#plan"><span class="dt">03.12</span><div class="cc"><small>3 décembre</small><b>Le plan de définition</b><span>La version avec bec, cotée.</span></div></a>
 <a class="ci up" href="#adapt"><span class="dt">05.12</span><div class="cc"><small>5 décembre</small><b>La gamme de l'adaptateur</b><span>Tournage, fraisage, contrôle.</span></div></a>
@@ -209,10 +213,10 @@ html.lock{overflow:hidden}
 <div id="plg" aria-hidden="true"><span><i style="background:#c35fae"></i>EP</span><span><i style="background:#ffa300"></i>US</span><span><i style="background:#00ab9a"></i>WO</span><span><i style="background:#e94f35"></i>CA</span></div></div>
 <div class="txt"><p class="eb">Propriété industrielle · 28 septembre</p><h2 class="fu">20 brevets, une carte.</h2>
 <div class="steps">
-<div class="st on"><h3>Avant de dessiner, chercher.</h3><p>Sur Google Patents, Espacenet, PATENTSCOPE et l'INPI, on a retenu 20 brevets de pieds prothétiques. Chacun est noté de 1 à 5 sur deux axes : sa fonction biomécanique et son degré de personnalisation par impression 3D.</p></div>
-<div class="st"><h3>L'Europe vise la performance.</h3><p>55 % des brevets sont européens, 11 sur 20. Ils se regroupent en haut à gauche : haute performance biomécanique, mais fabrication classique en série.</p></div>
+<div class="st on"><h3>Avant de dessiner, chercher.</h3><p>Sur Google Patents, Espacenet, PATENTSCOPE et l'INPI, nous avons retenu 20 brevets de pieds prothétiques. Chacun est noté de 1 à 5 sur deux axes : sa fonction biomécanique et son degré de personnalisation par impression 3D.</p></div>
+<div class="st"><h3>L'Europe vise la performance.</h3><p>60 % des brevets sont européens, 12 sur 20. Ils se regroupent en haut, côté gauche : haute performance biomécanique, mais personnalisation seulement mécanique.</p></div>
 <div class="st"><h3>L'impression 3D vient d'Amérique.</h3><p>Les brevets qui exploitent l'impression 3D (niveaux 4 et 5) sont surtout déposés aux États-Unis, au Canada ou via l'OMPI. Les européens s'arrêtent aux réglages mécaniques (niveaux 2 et 3).</p></div>
-<div class="st"><h3>Notre zone est déjà prise.</h3><p>En haut à droite, restitution d'énergie et impression 3D sur mesure : deux brevets bloquants. WO2014145266 protège un pied, talon et tendons imprimés d'un seul bloc ; CA3207620 une prothèse monobloc personnalisée par workflow numérique.</p></div>
+<div class="st"><h3>Deux brevets à contourner.</h3><p>En haut à droite, restitution d'énergie et impression 3D sur mesure, deux brevets occupent déjà le terrain. WO2014145266 protège un pied, talon et tendons imprimés d'un seul bloc ; CA3207620 une prothèse monobloc personnalisée par workflow numérique.</p></div>
 <div class="st"><h3>Notre réponse.</h3><p>Viser cette zone sans reproduire leurs architectures : deux lames et une butée, sans tendon imprimé ni workflow de personnalisation. C'est la contrainte FC9 du cahier des charges.</p></div>
 </div></div>
 <div class="sbar" aria-hidden="true"><i></i></div>
@@ -253,7 +257,7 @@ html.lock{overflow:hidden}
 <div class="txt"><p class="eb">Le pied en situation</p><h2 class="fu">Un enfant qui marche.</h2>
 <div class="steps">
 <div class="st on"><h3>Marcher.</h3><p>Le cahier des charges vise une marche à cadence variable, en extérieur. Le pied, liseré de jaune, est à l'échelle de l'enfant : 220 mm de long, une pointure 35.</p></div>
-<div class="st"><h3>Courir.</h3><p>En course, l'appui ne dure plus qu'un instant et le pied encaisse plus que le poids du corps. C'est pour ça qu'on a dimensionné à quatre fois le poids : 1 080 N.</p></div>
+<div class="st"><h3>Courir.</h3><p>En course, l'appui est bref et l'effort transmis au pied dépasse le poids du corps. Le pied a donc été dimensionné pour quatre fois le poids de l'enfant, soit 1 080 N.</p></div>
 </div></div>
 <div class="sbar" aria-hidden="true"><i></i></div>
 </div></div></section>
@@ -270,7 +274,7 @@ html.lock{overflow:hidden}
 .scl{padding:0;display:block;min-height:0}
 .scl .pin{position:relative}
 .scl .stk{position:sticky;top:0;height:100vh;overflow:hidden}
-.scl .txt{position:absolute;left:max(20px,5vw);top:50%;transform:translateY(-50%);width:min(430px,36vw);z-index:3}
+.scl .txt{position:absolute;left:max(20px,5vw);top:50%;transform:translateY(-50%);width:min(430px,35vw);z-index:3}
 .scl .txt h2{font-size:clamp(34px,4.4vw,58px)}
 .scl .steps{position:relative;margin-top:24px;min-height:300px}
 .scl .st{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px);transition:opacity .5s var(--eo),transform .6s var(--eo);pointer-events:none}
@@ -329,11 +333,11 @@ html.lock{overflow:hidden}
 </div>
 <div class="txt"><p class="eb">Choix du matériau</p><h2 class="fu">Pourquoi le PLA.</h2><div class="sw"><i><img loading="lazy" decoding="async" src="media/logos/ansys.png" alt="Ansys"></i><i class="dk"><img loading="lazy" decoding="async" src="media/logos/edupack.png" alt="Granta EduPack"></i></div>
 <div class="steps">
-<div class="st on"><h3>100 matériaux, 4 survivants.</h3><p>Dans Granta EduPack, on filtre la base avec les seuils du prédimensionnement. Il en reste 6, dont 4 qu'on sait imprimer.</p><div class="chips"><span>E 2,5 à 3,3 GPa</span><span>σt ≥ 60 MPa</span><span>Tmax ≥ 40 °C</span><span class="y">imprimable</span></div></div>
+<div class="st on"><h3>100 matériaux, 4 survivants.</h3><p>Dans Granta EduPack, la base est filtrée avec les seuils du prédimensionnement. Il en reste 6, dont 4 imprimables en FDM.</p><div class="chips"><span>E 2,5 à 3,3 GPa</span><span>σt ≥ 60 MPa</span><span>Tmax ≥ 40 °C</span><span class="y">imprimable</span></div></div>
 <div class="st"><h3>Il passe, de justesse.</h3><p>La ligne de pente 0,5 porte l'indice σ²/E : l'énergie qu'une lame peut stocker. Le PLA est le dernier des quatre. Pour la même flèche, il travaille plus près de sa rupture.</p><div class="chips"><span>E 2,4 à 3,6 GPa</span><span>σt 45 à 72 MPa</span><span class="y">100 % biosourcé</span></div></div>
-<div class="st"><h3>La fatigue fixe la limite.</h3><p>À 10⁷ cycles, le PLA tient entre 18 et 28,8 MPa. En service, la contrainte vaut environ 20 MPa, soit 59,8 divisé par 3. La marge est nulle. PET et POM font à peine mieux, le PMMA moins bien.</p></div>
+<div class="st"><h3>La fatigue fixe la limite.</h3><p>À 10⁷ cycles, le PLA tient entre 18 et 28,8 MPa. En service, la contrainte vaut environ 20 MPa, soit 59,8 divisé par 3. La marge est nulle. PET et POM sont comparables, le PMMA est plus faible.</p></div>
 <div class="st"><h3>Le prix ne départage pas.</h3><p>Le PLA coûte environ 2,5 €/kg. Le PET coûte 1,4 €/kg de moins, soit 0,38 € par pied. Le choix est imposé et lié aux imprimantes FDM de l'école : cohérent pour un prototype.</p></div>
-<div class="st"><h3>Et sans contrainte ?</h3><p>Au TP de choix des matériaux, on a refait la sélection pour une lame libre. Pour fléchir le plus au moindre coût, le polyamide arrive en tête et le PLA 9e sur 11. En fatigue, aucun polymère seul ne suffit.</p><div id="mver"><div><b>Polyamide</b><span>prototype, SLS ou FDM</span></div><div><b>Carbone</b><span>lame définitive, autoclave</span></div><div><b>Ti-6Al-4V</b><span>emboîture, usinage</span></div></div></div>
+<div class="st"><h3>Et sans contrainte ?</h3><p>Au TP de choix des matériaux, la sélection a été refaite pour une lame libre. Pour fléchir le plus au moindre coût, le polyamide arrive en tête et le PLA 9e sur 11. En fatigue, aucun polymère seul ne suffit.</p><div id="mver"><div><b>Polyamide</b><span>prototype, SLS ou FDM</span></div><div><b>Carbone</b><span>lame définitive, autoclave</span></div><div><b>Ti-6Al-4V</b><span>emboîture, usinage</span></div></div></div>
 </div></div>
 <div class="sbar" aria-hidden="true"><i></i></div>
 </div></div></section>
@@ -357,7 +361,7 @@ html.lock{overflow:hidden}
 <div id="floupe" aria-hidden="true"></div><div id="fscale" aria-hidden="true">À l'intérieur du poteau, coupé et agrandi</div>
 <div class="txt"><p class="eb">TP flexion 3 points · 5 octobre</p><h2 class="fu">Le TP qui a décidé de l'impression.</h2>
 <div class="steps">
-<div class="st on"><h3>Debout : 69,4 MPa.</h3><p>Au TP, on a cassé des éprouvettes imprimées dans trois sens. Imprimé debout, les couches coupent la lame, comme l'éprouvette Z. Elle a cassé net, par décollement entre deux couches.</p></div>
+<div class="st on"><h3>Debout : 69,4 MPa.</h3><p>Au TP, nous avons rompu des éprouvettes imprimées dans trois sens. Imprimé debout, les couches coupent la lame, comme l'éprouvette Z. Elle a cassé net, par décollement entre deux couches.</p></div>
 <div class="st"><h3>Sur sa semelle : 83,8 MPa.</h3><p>Les couches s'empilent dans l'épaisseur de la lame, comme l'éprouvette XY. Mieux, mais il faudrait des supports sous la lame supérieure.</p></div>
 <div class="st"><h3>À plat : 93,7 MPa.</h3><p>Profil posé sur le plateau, les couches restent dans le plan de flexion et leurs interfaces ne s'ouvrent pas. C'est le sens de l'éprouvette YZ, la plus résistante. Pas de support, sauf pour les perçages.</p></div>
 <div class="st"><h3>Le cœur ne travaille presque pas.</h3><p>En flexion, la contrainte est nulle sur la fibre neutre et maximale en peau. Au TP, le cœur faisait 30 % de la section mais seulement 5 % du moment quadratique. Ce sont les parois qui portent.</p></div>
@@ -380,11 +384,11 @@ html.lock{overflow:hidden}
 #plan{padding:0;display:block;min-height:0}
 #plan .pin{position:relative;height:640vh}
 #plan .stk{position:sticky;top:0;height:100vh;overflow:hidden}
-#pframe{position:absolute;left:50%;top:55%;width:min(94vw,calc(80vh*1.414));aspect-ratio:1.414;transform:translate(-50%,-50%);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 120px rgba(0,0,0,.6);cursor:zoom-in}
+#pframe{position:absolute;left:50%;top:57%;width:min(94vw,calc((80vh - 40px)*1.414));aspect-ratio:1.414;transform:translate(-50%,-50%);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 120px rgba(0,0,0,.6);cursor:zoom-in}
 #pframe img{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
 #pcap{position:absolute;left:max(20px,4vw);bottom:clamp(22px,5vh,48px);max-width:min(460px,86vw);background:rgba(20,10,19,.86);border:1px solid var(--line);border-radius:18px;padding:16px 18px;backdrop-filter:blur(8px);z-index:2}
 #pcap small{display:block;font:600 12.5px var(--f);color:var(--acc)}#pcap b{display:block;font:600 22px/1.15 var(--d);margin-top:4px;letter-spacing:-.02em}#pcap span{display:block;color:#e4d6e0;font-size:16.5px;line-height:1.5;margin-top:8px}
-#phead{position:absolute;left:max(20px,4vw);top:clamp(12px,2.5vh,28px);z-index:2;background:rgba(20,10,19,.86);padding:10px 18px;border-radius:16px;backdrop-filter:blur(8px)}#phead h2{font-size:clamp(30px,3.6vw,48px)}
+#phead{position:absolute;left:max(20px,4vw);top:62px;z-index:2;background:rgba(20,10,19,.86);padding:10px 18px;border-radius:16px;backdrop-filter:blur(8px)}#phead h2{font-size:clamp(30px,3.6vw,48px)}
 #pring{position:absolute;border:2px solid #ffa300;border-radius:50%;pointer-events:none;box-shadow:0 0 0 9999px rgba(20,10,19,.0);opacity:0}
 </style>
 <section id="plan"><div class="pin"><div class="stk">
@@ -422,7 +426,7 @@ html.lock{overflow:hidden}
 <div class="mstep on"><h3>Rien n'est là par hasard.</h3><p>Une platine 45 × 45 imprimée avec le pied, quatre vis M5, et deux fenêtres creusées dans le poteau.</p></div>
 <div class="mstep"><h3>Vue éclatée.</h3><p>L'adaptateur pyramide en aluminium se pose sur la platine. Les vis traversent les trous Ø5,5 et débouchent dans les fenêtres, où les attendent les écrous.</p></div>
 <div class="mstep"><h3>L'écrou glisse, puis se bloque.</h3><p>Il entre par le côté. La fenêtre est à peine plus large que lui sur plats, mais plus étroite que lui sur angles : il ne peut pas tourner.</p><div class="mnum"><div><span>Écrou sur plats</span><b>8 mm</b></div><div class="y"><span>Fenêtre</span><b>8,4 mm</b></div><div><span>Écrou sur angles</span><b>9,2 mm</b></div></div></div>
-<div class="mstep"><h3>Une seule clé.</h3><p>On serre par le dessus avec une clé Allen de 3. L'écrou tourne d'environ 5°, puis bute contre la paroi et reste en place. Pas de deuxième clé pour le retenir, pas besoin de passer la main sous la platine.</p><div class="mnum"><div class="y"><span>Outil</span><b>1 clé</b></div><div><span>Vis</span><b>4 × M5</b></div><div><span>Jeu de rotation</span><b>≈ 5°</b></div></div></div>
+<div class="mstep"><h3>Une seule clé.</h3><p>Le serrage se fait par le dessus, avec une clé Allen de 3. L'écrou tourne d'environ 5°, puis bute contre la paroi et reste en place. Pas de deuxième clé pour le retenir, pas besoin de passer la main sous la platine.</p><div class="mnum"><div class="y"><span>Outil</span><b>1 clé</b></div><div><span>Vis</span><b>4 × M5</b></div><div><span>Jeu de rotation</span><b>≈ 5°</b></div></div></div>
 </div></div>
 <div id="mbar" aria-hidden="true"><i></i></div>
 </div></div></section>
@@ -444,7 +448,7 @@ html.lock{overflow:hidden}
 <div id="achk"><ul><li>Entraxe 30 × 30</li><li>4 × Ø5,5 et fraisures</li><li>Taraudage M6 (tampon 6H)</li><li>Côté et épaisseur de la platine</li><li>Angle des faces de la pyramide</li><li>Coaxialité pyramide / taraudage</li></ul></div>
 <div class="txt"><p class="eb">Fabrication · gamme du 5 décembre</p><h2 class="fu">Le raccord, usiné.</h2>
 <div class="steps">
-<div class="st on"><h3>L'adaptateur pyramide.</h3><p>C'est lui qui relie le pied au reste de la prothèse. Il est en aluminium, usiné, et on en a écrit la gamme complète : un lopin scié dans une barre de Ø60, un tour CN 2 axes et un centre d'usinage 3 axes.</p><div class="chips"><span>Aluminium</span><span>Tour CN 2 axes</span><span>Centre 3 axes</span></div></div>
+<div class="st on"><h3>L'adaptateur pyramide.</h3><p>C'est lui qui relie le pied au reste de la prothèse. Il est en aluminium, usiné, et sa gamme d'usinage complète a été rédigée : un lopin scié dans une barre de Ø60, un tour CN 2 axes et un centre d'usinage 3 axes.</p><div class="chips"><span>Aluminium</span><span>Tour CN 2 axes</span><span>Centre 3 axes</span></div></div>
 <div class="st"><h3>Phase 10 : tournage, 1re prise.</h3><p>Dressage de la face arrière, chariotage Ø59 sur l'épaisseur de la platine pour la reprise suivante, puis chambrage conique Ø16.</p><div class="chips"><span>T01 · plaquette CCGT 80°</span><span class="y">Vc 400 m/min</span><span>f 0,15 mm/tr</span></div></div>
 <div class="st"><h3>Phase 20 : la pièce retournée.</h3><p>Dressage à longueur, ébauche puis finition du profil : platine, dôme et tête, avec une gorge pour laisser passer la fraise plus tard. Perçage Ø5 puis taraudage M6×1 dans la même prise.</p><div class="chips"><span>T02 · VCGT 35°</span><span class="y">Vc 500 m/min</span><span>M6×1 · G84</span></div></div>
 <div class="st"><h3>Phase 30 : fraisage 3 axes.</h3><p>Fraisures Ø10,6 pour des têtes FHC M5 affleurantes, perçage des 4 trous Ø5,5 à 30 × 30, contournage du carré de la platine, puis la pyramide inversée, taillée en contre-dépouille à la fraise queue d'aronde.</p><div class="chips"><span>T11 · queue d'aronde Ø20</span><span class="y">4 800 tr/min</span><span>tirant CHC M6</span></div></div>
@@ -485,19 +489,20 @@ html.lock{overflow:hidden}
 #mm3d{position:absolute;inset:0}#mm3d canvas{display:block;width:100%!important;height:100%!important}
 #mmlab{position:absolute;inset:0;pointer-events:none}
 #mmlab div{position:absolute;left:0;top:0;font:600 14px var(--f);color:#fff;background:rgba(0,171,154,.92);padding:4px 9px;border-radius:8px;white-space:nowrap;transform-origin:0 50%;will-change:transform,opacity}
-#mmlist{position:absolute;right:max(20px,4vw);top:clamp(24px,6vh,56px);background:rgba(20,10,19,.78);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13.5px;min-width:220px;backdrop-filter:blur(6px)}
+#mmlist{position:absolute;right:max(20px,4vw);top:76px;background:rgba(20,10,19,.78);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13.5px;min-width:220px;backdrop-filter:blur(6px)}
 #mmlist p{margin:0 0 6px;font:600 12px var(--f);color:var(--mute)}
 #mmlist li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:4px 0;color:var(--mute);transition:color .3s}
 #mmlist ul{margin:0;padding:0}#mmlist li b{font-variant-numeric:tabular-nums;color:var(--line);transition:color .3s}
 #mmlist li.ok{color:var(--ink)}#mmlist li.ok b{color:#00ab9a}
-#mmq{position:absolute;left:3%;top:clamp(24px,6vh,56px);display:flex;flex-direction:column;padding:10px 14px;border-radius:14px;background:rgba(20,10,19,.78);border:1px solid var(--line);backdrop-filter:blur(6px)}#mmq small{font-size:11.5px;color:var(--mute)}#mmq b{font:700 20px var(--d);letter-spacing:-.01em;color:#fff}#mmq span{font:600 10.5px var(--f);letter-spacing:.14em;color:#00ab9a}
+#mmq{position:absolute;left:3%;top:76px;display:flex;flex-direction:column;padding:10px 14px;border-radius:14px;background:rgba(20,10,19,.78);border:1px solid var(--line);backdrop-filter:blur(6px)}#mmq small{font-size:11.5px;color:var(--mute)}#mmq b{font:700 20px var(--d);letter-spacing:-.01em;color:#fff}#mmq span{font:600 10.5px var(--f);letter-spacing:.14em;color:#00ab9a}
 #mmph{position:absolute;right:max(20px,4vw);bottom:clamp(24px,5vh,48px);width:min(320px,22vw);margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0c080c}
 #mmph img{width:100%;aspect-ratio:16/9;object-fit:cover}#mmph figcaption{font-size:12px;color:var(--mute);padding:7px 10px}
 #cube{position:absolute;inset:6% 2% 6% 0;opacity:0}#cube svg{width:100%;height:100%}#cube text{font:500 13px var(--f);fill:var(--mute)}#cube .big{font:600 64px var(--d);fill:var(--ink);letter-spacing:-.04em}#cube .y{fill:var(--acc)}
+@media(max-width:1180px){#mmlist{top:auto;right:auto;left:3%;bottom:clamp(24px,5vh,48px);min-width:0}#mmph{bottom:auto;top:76px;width:min(240px,21vw)}}@media(max-width:940px){#mmph{display:none}}
 @media(max-width:760px){#tstage{left:0!important}#mmph,#mmlist{display:none!important}#mmq{top:10px;left:12px;padding:6px 10px}#mmq b{font-size:15px}#mmlab div{font-size:11.5px;padding:3px 7px}}
 </style>
 <section id="metro" class="scl"><div class="pin" style="height:760vh"><div class="stk">
-<div class="stage" id="tstage" style="left:40%">
+<div class="stage" id="tstage" style="left:45%">
 <div id="mm3d" aria-label="Machine à mesurer tridimensionnelle qui palpe le pied"></div><div id="mmlab" aria-hidden="true"></div>
 <div id="mmlist"><p>Cotes contrôlées, valeurs nominales de la CAO</p><ul></ul></div>
 <div id="mmq"><small>Mesure pilotée sous</small><div class="sw" style="margin-top:6px"><i><img loading="lazy" decoding="async" src="media/logos/quartis.png" alt="WM | Quartis"></i><i><img loading="lazy" decoding="async" src="media/logos/wenzel.png" alt="WENZEL"></i></div></div>
@@ -508,16 +513,17 @@ html.lock{overflow:hidden}
 <div class="steps">
 <div class="st on"><h3>Le palpeur prend les cotes.</h3><p>Sur la machine à mesurer tridimensionnelle, le stylet en étoile vient toucher la pièce avec ses billes de rubis, point par point. Le pied est couché à plat, tenu par son adaptateur. Deux contacts donnent une cote, que l'on compare ensuite à la CAO dans Quartis.</p></div>
 <div class="st"><h3>Les cotes qui comptent.</h3><p>La longueur, la platine de 45 mm, les fenêtres de 8,4 mm pour les écrous, et surtout le jeu de 17,5 mm qui règle le moment où la butée prend le relais.</p></div>
-<div class="st"><h3>0,2 mm, c'est 9 %.</h3><p>Une lame fléchie se raidit comme le cube de son épaisseur. Une semelle de 7 mm imprimée à 7,2 mm est 9 % plus raide. D'où l'intérêt de mesurer : les écarts relevés sur la MMT restent à dépouiller.</p></div>
+<div class="st"><h3>0,2 mm, c'est 9 %.</h3><p>Une lame fléchie se raidit comme le cube de son épaisseur. Si une semelle de 7 mm sortait de l'imprimante à 7,2 mm, elle serait 9 % plus raide. D'où l'intérêt de mesurer : les écarts relevés sur la MMT restent à dépouiller.</p></div>
 </div></div>
 <div class="sbar" aria-hidden="true"><i></i></div>
 </div></div></section>
 
+<style>#ph .pre{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,163,0,.12);border:1px solid rgba(255,163,0,.45)}#ph .pre .eqn{display:flex;flex-direction:column;line-height:1.1}#ph .pre .eqn b{font:700 clamp(20px,2.2vw,28px) var(--d);letter-spacing:-.02em;color:#fff}#ph .pre .eqn i{font-style:normal;font-size:12.5px;color:var(--mute);margin-top:3px}#ph .pre .eqn.ok b{color:#ffa300}#ph .pre em{font:600 22px var(--d);font-style:normal;color:var(--mute)}#ph .pre .why{flex-basis:100%;font-size:14px;line-height:1.45;color:#e4d6e0}@media(max-width:700px){#ph .pre{padding:10px 12px;gap:6px 9px}#ph .pre .eqn b{font-size:18px}#ph .pre em{font-size:17px}#ph .pre .why{font-size:12.5px}}</style>
 <section id="essai"><div id="vs"><div class="st">
 <canvas id="cv" width="860" height="742" aria-label="Vidéo de l'essai final, pilotée par le défilement"></canvas>
 <div><p class="eb">Essai réel</p><h2>Essai de flexion du 8 décembre.</h2><p class="ld">Compression sur machine Instron, pied incliné de 20°, avec Xavier Bonnet.</p>
 <div class="tc" id="tc">0,0 s<small>sur 82,5 s</small></div>
-<div class="ph" id="ph"><div>270 N à 19,6 mm de plaque</div><div>La butée se ferme vers 22 mm</div><div>351 N à 23 mm, puis 44 à 71 N/mm</div><div>1 080 N atteints à 35,7 mm de plaque. Pas de rupture.</div></div></div>
+<div class="ph" id="ph"><div>270 N à 19,6 mm de plaque</div><div>La butée se ferme vers 22 mm</div><div>351 N à 23 mm, puis 44 à 71 N/mm</div><div>1 080 N atteints à 35,7 mm de plaque. Pas de rupture.<span class="pre"><span class="eqn"><b>1 073 N</b><i>à l'écran</i></span><em>+</em><span class="eqn"><b>7 N</b><i>de précharge</i></span><em>=</em><span class="eqn ok"><b>1 080 N</b><i>réels</i></span><span class="why">La machine a été mise à zéro alors que le pied portait déjà environ 7 N, sans aucune déformation sur la courbe.</span></span></div></div></div>
 </div></div></section>
 
 <style>
@@ -546,54 +552,7 @@ html.lock{overflow:hidden}
 <div class="chart"><svg id="chs"></svg><div id="tip"></div><div class="lg" id="lg"></div><p class="cn" id="cn"></p></div>
 </div></section>
 
-<style>
-#calc{background:#f6f0ee;color:#1a0f17}
-#calc .eb{color:#80276C}
-#calc .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
-.srch{position:relative;display:flex;align-items:center;height:48px;width:48px;border-radius:24px;background:#fff;border:1px solid #d8d6cf;transition:width .4s var(--eio);overflow:hidden}
-.srch.open{width:min(340px,86vw)}
-.srch button{flex:none;width:46px;height:46px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#16171a}
-.srch input{flex:1;border:0;outline:0;background:transparent;font:16px var(--f);color:#16171a;padding-right:14px;opacity:0;transition:opacity .2s}
-.srch.open input{opacity:1}
-#nres{font-size:14px;color:#6b6c70;margin-top:12px;min-height:1.4em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
-.card{background:#fff;border:1px solid #e2e0d9;border-radius:20px;padding:22px 24px;transition:transform .25s var(--eo),box-shadow .25s var(--eo)}
-.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
-.card .q{font:600 13px var(--f);color:#80276C}.card h3{margin:4px 0 10px}.card p{font-size:15px;color:#3a3b40;margin:.45em 0}
-.card img{margin-top:12px;border-radius:12px;border:1px solid #ecebe6}
-.card.hide{display:none}
-#calc th,#calc td{border-color:#e2e0d9}#calc th{color:#6b6c70}
-</style>
-<section class="sec" id="cine"><div class="w g">
-<div><p class="eb fu">Analyse de la marche</p><h2 class="fu">Les 23 mm, vérifiés en labo.</h2>
-<p class="ld fu">Plus tard dans le semestre, la capture du mouvement au laboratoire (marqueurs, caméras, plateformes de force) a permis de vérifier l'objectif. Pour Dorian (80 kg), le moment de cheville culmine à ≈ 106 N·m.</p>
-<div class="calc fu">\[M_{enfant}\approx106\times\frac{27}{80}\times0{,}78\approx28\ \text{N}\cdot\text{m}\]\[f=165\times\tan8^\circ\approx23\ \text{mm}\]</div></div>
-<video class="fu" src="media/cinematique.mp4" poster="media/cinematique_poster.jpg" autoplay muted loop playsinline aria-label="Capture du mouvement de la marche sur l'écran du laboratoire"></video>
-</div>
-</section>
-<section class="sec" id="calc"><div class="w">
-<div class="head"><div><p class="eb fu">Le compte rendu</p><h2 class="fu">Tous les calculs.</h2></div>
-<div class="srch" id="srch"><button type="button" id="sbtn" aria-label="Rechercher dans les calculs"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5" stroke-linecap="round"/></svg></button><input id="sin" type="search" placeholder="Chercher : flèche, 1,44, MPa…" aria-label="Rechercher une valeur ou un mot"></div></div>
-<p id="nres"></p>
-<div class="cards" id="cards">
-<div class="card"><p class="q">Données · RDM essai N°4</p><h3>Le modèle poutre</h3><p>F = 270 N inclinée de 20°, a = 165 mm, H = 110 mm, L = 220 mm, b = 45 mm, E = 2 894 MPa, σ<sub>adm</sub> = 60 MPa. A pointe, B pied du poteau, C platine, D talon.</p><img src="media/poutre.jpg" alt="Schéma poutre du pied 1" loading="lazy"></div>
-<div class="card"><p class="q">Q1</p><h3>Action de l'adaptateur en C</h3>\[F_x=F\sin20^\circ=92{,}3\ \text{N}\]\[F_y=F\cos20^\circ=253{,}7\ \text{N}\]\[X_C=-92{,}3\ \text{N}\qquad Y_C=-253{,}7\ \text{N}\]\[M_C=aF_y-HF_x=31{,}7\ \text{N}\cdot\text{m}\]</div>
-<div class="card"><p class="q">Q2 · Q3</p><h3>Torseurs et moment maximal</h3><p>AB : \(N=-92{,}3\) N, \(T_y=-253{,}7\) N, \(M_{fz}=253{,}7\,x\). BD : nul. BC : \(N=-253{,}7\) N, \(T_y=92{,}3\) N, \(M_{fz}=41\,863-92{,}3\,s\) N·mm.</p>\[M_{max}=M_B=F_y\,a=41{,}9\ \text{N}\cdot\text{m}\]<p>125,6 N·m sous 3F pour dimensionner.</p><img src="media/ntm.jpg" alt="Diagrammes N, T, M" loading="lazy"></div>
-<div class="card"><p class="q">Q4</p><h3>Hauteur minimale, égale résistance</h3>\[h_{B,min}=\sqrt{\frac{6\times125{,}6\cdot10^3}{45\times60}}=16{,}7\ \text{mm}\]<p>σ<sub>adm</sub> 40 / 50 / 60 MPa → 20,5 / 18,3 / 16,7 mm. Retenu 17 mm : σ<sub>B</sub> = 57,9 MPa (58,4 à la jonction). Semelle \(h(x)=7+0{,}0606\,x\) : maximum en x* = 115,5 mm, 59,8 MPa. Poteau : 14,8 mm suffirait en C, on garde 16 mm (50,6 MPa).</p></div>
-<div class="card"><p class="q">Q5</p><h3>Flèche en A</h3>\[\theta_B=-0{,}0828\ \text{rad}\]\[f_A=-a\theta_B+\frac{12F_ya^3}{Eb(h_B-h_A)^3}\varphi(r)\]\[f_A=13{,}7+13{,}2=26{,}9\ \text{mm}\]<p>φ(r) = ln r + 2/r − 1/(2r²) − 3/2 = 0,1261 avec r = 2,429 ; u<sub>A</sub> = −4,48 mm ; W = 3,2 J ; vérifié par Castigliano.</p><img src="media/deformee.jpg" alt="Déformée" loading="lazy"></div>
-<div class="card"><p class="q">Q6 · Q7</p><h3>Talon, puis poutre contre simulation</h3><p>Talon : F′ = 270 N à 15°, M<sub>B</sub> = 14,3 N·m, σ ≈ 20 MPa, f<sub>D</sub> = 1,8 mm : non dimensionnant.</p><p>La simulation tombe entre poutre à zones rigides et poutre simple. \(f\propto\lambda^{-3}\), \(\sigma\propto\lambda^{-2}\). Prédiction essai N°4 : 23,4 à 24,4 mm.</p><img src="media/calage.jpg" alt="Flèche en A, poutre et simulation" loading="lazy"></div>
-<div class="card"><p class="q">Matériau</p><h3>Granta : pourquoi le PLA</h3><p>100 matériaux → 6 (E 2,5–3,3 GPa, σ<sub>t</sub> ≥ 60 MPa, T<sub>max</sub> ≥ 40 °C) → 4 imprimables : PLA, PET, POM, PMMA. Indice σ²/E. PLA ≈ 2,5 €/kg, PET 0,38 € de plus par pied. Fatigue à 10⁷ cycles ≈ 20 MPa : dans notre plage de service (18 à 28,8 MPa).</p><img src="media/granta.jpg" alt="Diagramme Granta" loading="lazy"></div>
-<div class="card"><p class="q">TP flexion 3 points · ISO 178</p><h3>Caractérisation du PLA imprimé</h3>\[\sigma_f=\frac{3FL}{2bh^2}\qquad\varepsilon_f=\frac{6sh}{L^2}\]<div class="scroll"><table class="stack"><thead><tr><th>Orientation</th><th class="r">E<sub>f</sub> MPa</th><th class="r">σ<sub>fM</sub> MPa</th><th class="r">ε<sub>fB</sub></th></tr></thead><tbody><tr><td>XY à plat</td><td class="r">2 946</td><td class="r">83,8</td><td class="r">4,6 %</td></tr><tr><td>YZ sur chant</td><td class="r">2 813</td><td class="r">93,7</td><td class="r">5,8 %</td></tr><tr><td>Z debout</td><td class="r">2 620</td><td class="r">69,4</td><td class="r">3,1 %</td></tr><tr><td>XY à 10 %</td><td class="r">2 534</td><td class="r">64,5</td><td class="r"></td></tr></tbody></table></div><p>Le cœur occupe 30 % de la section mais ne porte que 5 % du moment quadratique : parois 4 mm, remplissage 20 % (η<sub>E</sub> = 0,92, η<sub>σ</sub> = 0,81), 305 g au lieu de 446 g.</p></div>
-<div class="card"><p class="q">Procédé</p><h3>Impression FDM</h3><p>Choisi avec CES EduPack : pièce unique, sur mesure, sans outillage. Imprimé à plat, couches dans le plan de flexion (comme l'éprouvette YZ, la plus résistante au TP). Pied 1 : 5 lignes de paroi, 10 % ; pied final : 4 mm, 20 % quadrillé.</p><img src="media/eprouvette.jpg" alt="Éprouvette PLA en flexion" loading="lazy"></div>
-<div class="card"><p class="q">Pied 1 · 12/11</p><h3>Essai et rupture</h3><p>34,1 mm à 270 N (plaque), 36,3 mm réels : 7,9 N/mm au lieu de 11,7. 4,95 J stockés, 4,16 J restitués (≈ 84 %). Rupture au 2<sup>e</sup> cycle à 297 N, 38 mm, au congé poteau/semelle. RDM −21 à −34 %, Abaqus plein −38 % sur la flèche.</p><img src="media/rupture.jpg" alt="Rupture du pied 1" loading="lazy"></div>
-<div class="card"><p class="q">Éléments finis · Abaqus</p><h3>Hypothèses et recalage</h3><p>PLA homogène, isotrope, élastique linéaire (plein, E = 2 894 MPa) ; variante cœur à E × 0,001. Platine encastrée, pied incliné de 20° sous une plaque rigide en déplacement imposé, contact, grands déplacements. Maillage volumique de la CAO importée.</p>\[k=\frac{292}{203}\approx1{,}44\qquad270\times1{,}44\approx389\ \text{N}\]<p>Version avec bec : 387 N à 23 mm. Von Mises max 46,9 MPa à 1 170 N au fond de fente ; critère P99,9 ≤ 33 MPa non relevé. À l'essai, le rapport simulation/essai à 20 mm vaut 333/274 ≈ 1,2.</p><img src="media/abaqus.jpg" alt="Von Mises sur la version avec bec" loading="lazy"></div>
-<div class="card"><p class="q">Essai final · correction 20°</p><h3>De la plaque à la flèche réelle</h3>\[f=\frac{d}{\cos20^\circ}\approx\frac{d}{0{,}94}\]<div class="scroll"><table><thead><tr><th>Point</th><th class="r">Plaque</th><th class="r">Réelle</th></tr></thead><tbody><tr><td>270 N</td><td class="r">19,6</td><td class="r">20,8 mm</td></tr><tr><td>Butée</td><td class="r">≈ 22</td><td class="r">≈ 23 mm</td></tr><tr><td>1 080 N</td><td class="r">35,7</td><td class="r">38,0 mm</td></tr></tbody></table></div><p>Raideur 12,6–14 N/mm puis 44–71 N/mm. Roulement : 4,26 N·m/°, 8,4°, 2,05 J stockés, 1,57 J rendus, 76,5 %.</p></div>
-<div class="card"><p class="q">Métrologie · MMT 02/12</p><h3>0,2 mm = 9 % de raideur</h3><p>Une lame fléchie se raidit comme le cube de son épaisseur. Semelle de 7 mm en CAO imprimée à 7,2 mm :</p>\[\left(\frac{7{,}2}{7}\right)^3\approx1{,}09\]<p>6,8 mm donne −8 %, 7,4 mm donne +18 %.</p><p style="font-size:13px;color:#6b6c70">Les écarts réels relevés sur la MMT n'ont pas été dépouillés dans ce rapport.</p><img src="media/mmt.jpg" alt="Pied mesuré sur MMT" loading="lazy"></div>
-<div class="card"><p class="q">Adaptateur aluminium</p><h3>Gamme d'usinage</h3><p><b>10</b> tournage : dressage, chariotage Ø59, chambrage Ø16. <b>20</b> reprise : profil et dôme, gorge, perçage Ø5, taraudage M6×1. <b>30</b> fraisage 3 axes : fraisure, 4 trous Ø5,5 à 30 × 30, contournage, chanfreins, pyramide en queue d'aronde. <b>40</b> ébavurage et contrôle.</p><img src="media/dessin.jpg" alt="Dessin de définition du pied final" loading="lazy"></div>
-<div class="card"><p class="q">ACV · 09/12</p><h3>Le trajet pèse plus que le pied</h3><p>kg CO₂-éq par an, deux pieds par an. Lame carbone (Ottobock F24) 16,3 ; PLA 16,0 ; PLA recyclé 7,5. Hors déplacements : 9,8 (carbone), 2,9 (PLA), 1,0 (PLA recyclé). 47 % de l'impact du carbone vient des lames ; plus de 80 % de celui du PLA vient des trajets.</p></div>
-<div class="card"><p class="q">État de l'art</p><h3>20 brevets</h3><p>11 européens. Deux couvrent une partie de notre zone : WO2014145266 (Ohio Willow Wood) et CA3207620. Le coin « sur mesure + restitution d'énergie » reste peu occupé.</p></div>
-</div>
-</div></section>
+
 
 <style>
 .bil{margin-top:30px;border-top:1px solid var(--line)}
@@ -603,9 +562,13 @@ html.lock{overflow:hidden}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:40px}
 .two>div{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px}.two ul{padding-left:18px;margin:10px 0 0;color:var(--mute)}.two li{margin:8px 0}.two li b{color:var(--ink)}
 </style>
+<style>
+.dlink{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:34px;padding:22px 26px;border-radius:18px;background:#ffa300;color:#140a13;text-decoration:none;transition:transform .3s var(--eo)}.dlink:hover{transform:translateY(-3px)}.dlink b{display:block;font:700 clamp(20px,2.2vw,26px) var(--d);letter-spacing:-.02em}.dlink small{display:block;font-size:15px;margin-top:4px;color:#3a2510}.dlink i{font-style:normal;font-size:30px;flex:none}
+</style>
 <section class="sec" id="bilan"><div class="w">
 <p class="eb fu">Bilan</p><h2 class="fu">Face au cahier des charges.</h2>
 <div class="bil fu" id="bil"></div>
+<a class="dlink fu" href="details.html"><span><b>Tous les calculs, tableaux et essais</b><small>Rapport détaillé : RDM pas à pas, cahier des charges, 20 brevets, Abaqus, gamme d'usinage, ACV</small></span><i aria-hidden="true">→</i></a>
 </div>
 </div></section>
 
@@ -630,7 +593,7 @@ html.lock{overflow:hidden}
 <section id="suite"><div class="hd"><p class="eb fu">Regard critique</p><h2 class="fu">Ne pas appliquer les calculs les yeux fermés.</h2><p class="lead fu">Le pied a tenu, mais un essai réussi ne prouve pas tout. Voici ce que nos résultats ne montrent pas encore, et ce que nous ferions autrement.</p></div>
 <div class="cols">
 <div class="col lim"><h3><i></i>Ce que l'essai ne prouve pas</h3>
-<div class="card"><span class="n">01</span><b>La fatigue n'est pas testée.</b><span>La limite du PLA, environ 20 MPa à 10⁷ cycles, tombe dans notre plage de service. Un essai cyclique est indispensable avant tout usage réel.</span><em>ISO 22675 : 2 millions de cycles</em></div>
+<div class="card"><span class="n">01</span><b>La fatigue n'est pas testée.</b><span>La contrainte de service, environ 20 MPa, tombe dans la plage de fatigue du PLA à 10⁷ cycles (18 à 28,8 MPa) : il n'y a aucune marge. Un essai cyclique est indispensable avant tout usage réel.</span><em>ISO 22675 : 2 millions de cycles</em></div>
 <div class="card"><span class="n">02</span><b>Un seul pied testé par version.</b><span>Un essai ne fait pas une statistique : la dispersion de l'impression FDM reste inconnue.</span><em>à répéter sur plusieurs pièces</em></div>
 <div class="card"><span class="n">03</span><b>Les mesures restent à exploiter.</b><span>Le critère P99,9 n'a pas été relevé, et les écarts mesurés sur la MMT n'ont pas été dépouillés.</span><em>données à traiter</em></div>
 </div>
@@ -654,8 +617,9 @@ footer{padding:36px max(20px,5vw) 48px;border-top:1px solid var(--line);color:va
 <div class="fu"><small>COPI · Concevoir</small><h3>La conception</h3><a href="#versions">Trois versions</a><a href="#plan">Plan de définition</a><a href="#montage">Fixation à une clé</a></div>
 <div class="fu"><small>MATI · Matériaux</small><h3>Le matériau</h3><a href="#mat">Granta EduPack</a><a href="#flex">TP flexion 3 points</a><a href="#courbes">Empreinte CO₂</a></div>
 <div class="fu"><small>REPI · Réaliser</small><h3>La fabrication</h3><a href="#adapt">Gamme de l'adaptateur</a><a href="#metro">Métrologie sur MMT</a></div>
-<div class="fu"><small>MDSI · Mécanique des solides</small><h3>Le calcul</h3><a href="#calc">RDM, modèle poutre</a><a href="#charge">Éléments finis</a><a href="#essai">Essai sur Instron</a></div>
+<div class="fu"><small>MDSI · Mécanique des solides</small><h3>Le calcul</h3><a href="details.html#rdm">RDM, modèle poutre</a><a href="#charge">Éléments finis</a><a href="#essai">Essai sur Instron</a></div>
 </div>
+<a class="dlink fu" href="details.html"><span><b>Lire le rapport détaillé</b><small>Chaque livrable en entier, avec les formules et les mesures</small></span><i aria-hidden="true">→</i></a>
 
 </div></section>
 <style>
@@ -838,13 +802,35 @@ safe(()=>{const I=$('#intro'),go=$('#ego'),bar=$('#ibar'),pc=$('#ipct'),sv=$('#i
  const PR=[[22.5,-0.0],[-22.5,-0.0],[-22.64,6.72],[-23.07,7.39],[-23.72,7.84],[-25.5,8.0],[-25.5,85.91],[-25.67,87.53],[-26.31,89.42],[-27.4,91.09],[-28.87,92.44],[-30.63,93.38],[-32.56,93.86],[-55.0,96.5],[-55.0,103.5],[0.0,110.0],[165.0,103.5],[165.0,96.85],[2.91,92.86],[1.13,92.59],[-0.69,91.76],[-2.2,90.46],[-3.28,88.79],[-3.84,86.87],[-3.85,84.88],[-3.29,82.97],[-2.22,81.29],[-0.71,79.98],[1.1,79.15],[3.07,78.86],[140.0,78.69],[140.78,78.53],[141.44,78.08],[142.0,76.69],[141.84,74.11],[141.39,73.45],[140.32,72.91],[109.85,67.97],[33.75,54.44],[31.88,53.92],[30.1,53.01],[28.53,51.77],[27.25,50.25],[26.29,48.49],[25.7,46.59],[25.5,44.6],[25.5,8.0],[23.78,7.86],[23.11,7.43],[22.66,6.78]];const d='M'+PR.map(p=>p[0]+' '+p[1]).join('L')+'Z';
  sv.setAttribute('viewBox','-75 -28 262 170');
  sv.innerHTML=`<path class="fill" d="${d}"/><path id="ipath" d="${d}"/><g class="dims" opacity="0"><path class="dim" d="M-55 124 L165 124 M-55 118 L-55 130 M165 118 L165 130"/><text x="55" y="138" text-anchor="middle">220 mm</text><path class="dim" d="M178 0 L178 110 M172 0 L184 0 M172 110 L184 110"/><text x="183" y="58">110</text></g>`;
- const ip=$('#ipath');const L=ip.getTotalLength();ip.style.strokeDasharray=L;ip.style.strokeDashoffset=L;
- requestAnimationFrame(()=>{ip.style.transition=RM?'none':'stroke-dashoffset 2.2s cubic-bezier(.6,.05,.25,1) .25s';ip.style.strokeDashoffset=0});
- setTimeout(()=>{I.classList.add('drawn');const g=sv.querySelector('.dims');g.style.transition='opacity .8s';g.setAttribute('opacity','1')},RM?0:2200);
+ /* entrée façon lampe Pixar : le pied arrive en sautillant, s'écrase, se pose et regarde */
+ {const fill=sv.querySelector('.fill'),ip=$('#ipath');const G=document.createElementNS('http://www.w3.org/2000/svg','g');G.id='ihop';sv.insertBefore(G,fill);G.append(fill,ip);
+  const sh=document.createElementNS('http://www.w3.org/2000/svg','ellipse');sh.id='ishad';sh.setAttribute('cx','55');sh.setAttribute('cy','113');sh.setAttribute('rx','92');sh.setAttribute('ry','5');sv.insertBefore(sh,G);
+  const showDims=()=>{I.classList.add('drawn');const g=sv.querySelector('.dims');g.style.transition='opacity .8s';g.setAttribute('opacity','1')};
+  if(RM){showDims()}else{
+   I.classList.add('drawn');
+   const T=(x,y,r,sx,sy)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`;
+   const xs=[-560,-330,-130,0],hs=[48,38,26],kf=[],sk=[];let t=0;const D=[700,620,520],tot=D.reduce((a,b)=>a+b,0)+1500;
+   const push=(dt,x,y,r,sx,sy,e)=>{t+=dt;kf.push({offset:t/tot,transform:T(x,y,r,sx,sy),easing:e||'linear'});sk.push({offset:t/tot,transform:`translate(${x}px,0) scale(${Math.max(.35,1-(-y)/110)},1)`,opacity:Math.max(.25,1-(-y)/100),easing:e||'linear'})};
+   push(0,xs[0],0,0,1,1);
+   for(let i=0;i<3;i++){const x0=xs[i],x1=xs[i+1],d=D[i],h=hs[i];
+    push(d*.16,x0,0,-3,1.13,.8,'cubic-bezier(.3,0,.2,1)');            /* elle se ramasse */
+    push(d*.12,x0+(x1-x0)*.12,-h*.25,-9,.9,1.16,'cubic-bezier(.1,.6,.3,1)'); /* détente, pointe en l'air */
+    push(d*.34,x0+(x1-x0)*.6,-h,4,1,1,'cubic-bezier(.5,0,.9,.6)');         /* sommet, elle bascule */
+    push(d*.22,x1,0,1,1.18,.76,'cubic-bezier(.2,0,.3,1)');              /* écrasement à l'atterrissage */
+    push(d*.16,x1,0,0,.97,1.04,'ease-out');}
+   push(180,0,0,0,1,1,'ease-in-out');
+   push(260,0,-6,-11,1,1.05,'cubic-bezier(.3,0,.2,1)');   /* elle lève la pointe et regarde */
+   push(520,0,-6,-11,1,1.05,'ease-in-out');
+   push(220,0,0,1.5,1.06,.94,'cubic-bezier(.5,0,.6,1)');
+   push(0,0,0,0,1,1);kf[kf.length-1].offset=1;sk[sk.length-1].offset=1;
+   kf.forEach(k=>k.offset=Math.min(1,k.offset));sk.forEach(k=>k.offset=Math.min(1,k.offset));
+   const op={duration:tot,delay:350,fill:'both'};G.animate(kf,op);sh.animate(sk,op);
+   setTimeout(showDims,350+tot-200);}
+ }
  const h1=I.querySelector('h1');{let i=0;h1.innerHTML=h1.textContent.split(' ').map(w=>'<b style="white-space:nowrap;font-weight:inherit">'+[...w].map(c=>`<span style="--i:${i++}">${c}</span>`).join('')+'</b>').join(' ')}
  /* chargement */
  const t0=performance.now();const tick=()=>{if(ready)return;const v=Math.min(92,(performance.now()-t0)/40);shown=Math.max(shown,v);bar.style.width=shown+'%';pc.textContent=Math.round(shown)+' %';requestAnimationFrame(tick)};tick();
- const mk=()=>{if(ready)return;ready=true;bar.style.width='100%';pc.textContent='100 %';setTimeout(()=>I.classList.add('ready'),RM?0:Math.max(0,2400-(performance.now()-t0)))};
+ const mk=()=>{if(ready)return;ready=true;bar.style.width='100%';pc.textContent='100 %';setTimeout(()=>I.classList.add('ready'),RM?0:Math.max(0,4100-(performance.now()-t0)))};
  Promise.all([meshP,ptsP]).then(mk).catch(mk);setTimeout(mk,9000);
  const enter=()=>{if(!ready||I.classList.contains('out')||I.classList.contains('zoom')||!I.classList.contains('ready'))return;
     const done=()=>{I.classList.add('out');document.documentElement.classList.remove('lock');document.body.classList.add('go');scrollTo(0,0);setTimeout(()=>I.remove(),1300);window.dispatchEvent(new Event('start'))};
@@ -911,8 +897,8 @@ safe(()=>{
  $('#vh').innerHTML=HO.map(h=>`<path d="${toD(h)}" fill="#f6f0ee"/>`).join('');
  const V=[
   {d:'Bloc 1 · octobre',n:'La poutre',x:'Le pied réduit à une ligne moyenne en L pour la RDM : semelle, poteau encastré dans la platine.',bg:'#80276C',ink:'#fbf2f8',ac:'#ffa300',s:[[26.9,1,' mm','flèche calculée en A (Q5)'],[59.8,1,' MPa','contrainte maxi sous 3F'],[17,0,' mm','hauteur retenue en B'],[3.2,1,' J','énergie stockée']]},
-  {d:'12 novembre',n:'Le pied 1',x:'Semelle d\'égale résistance, de 7 à 17 mm. Trop souple, puis rompu au congé poteau/semelle.',bg:'#e94f35',ink:'#fff6f0',ac:'#2a0a24',s:[[34.1,1,' mm','à 270 N (plaque), cible 23'],[297,0,' N','rupture au 2ᵉ cycle'],[84,0,' %','énergie restituée'],[10,0,' %','remplissage']]},
-  {d:'3 décembre',n:'La version avec bec',x:'Semelle de 7 mm, lame supérieure et butée. À l\'essai, la raideur passe d\'environ 13 à 44-71 N/mm quand le jeu se ferme.',bg:'#f6f0ee',ink:'#1a0f17',ac:'#80276C',s:[[20.8,1,' mm','réels à 270 N'],[1080,0,' N','tenus sans rupture'],[76.5,1,' %','énergie restituée'],[20,0,' %','remplissage']]}];
+  {d:'12 novembre',n:'Le pied 1',x:'Semelle d\'égale résistance, de 7 à 17 mm. Trop souple, puis rompu au congé poteau/semelle.',bg:'#e94f35',ink:'#fff6f0',ac:'#2a0a24',s:[[36.3,1,' mm','réels à 270 N, cible 23'],[297,0,' N','rupture au 2ᵉ cycle'],[84.5,1,' %','énergie restituée'],[10,0,' %','remplissage']]},
+  {d:'3 décembre',n:'La version avec bec',x:'Semelle de 17 à 7 mm, lame supérieure et butée. À l\'essai, la raideur passe d\'environ 13 à 44-71 N/mm quand le jeu se ferme.',bg:'#f6f0ee',ink:'#1a0f17',ac:'#80276C',s:[[20.8,1,' mm','réels à 270 N'],[1080,0,' N','tenus sans rupture'],[76.5,1,' %','énergie restituée'],[20,0,' %','remplissage']]}];
  const sec=$('#versions'),pin=$('#vpin'),vp=$('#vp'),vh=$('#vh'),tx=$('#vtx'),bar=$('#vline i');let cur=-1;
  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const A=hex(a),B=hex(b);return`rgb(${A.map((v,k)=>Math.round(v+(B[k]-v)*t)).join(',')})`};
  const setShape=A=>vp.setAttribute('d','M'+A.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join('L')+'Z');
@@ -1055,6 +1041,7 @@ safe(()=>{const sec=$('#mat');const svg=$('#mdots'),cnt=$('#mcount span'),mc=$('
   const ia=SS(.73,.78,P);idx.style.opacity=ia;idx.style.visibility=ia<.01?'hidden':'visible';bars.forEach((e,i)=>e.style.setProperty('--k',SS(.75+i*.008,.84+i*.008,P)));
  },[0,.09,.155,.26,.46,.645,.9,1]);
 });
+safe(()=>{const r=$('#rlink'),t=()=>r.classList.toggle('on',!document.getElementById('intro')||getComputedStyle(document.getElementById('intro')).pointerEvents==='none'||document.getElementById('intro').classList.contains('zoom'));setInterval(t,400);t()});
 safe(()=>{const sec=$('#metro'),st=$('#mm3d'),lab=$('#mmlab'),ul=$('#mmlist ul'),cube=$('#cube'),list=$('#mmlist'),ph=$('#mmph'),qb=$('#mmq');
  const W=()=>st.clientWidth,H=()=>st.clientHeight;
  const rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,1.5));rd.setSize(W(),H());st.appendChild(rd.domElement);
@@ -1217,7 +1204,7 @@ safe(()=>{const sec=$('#brevets'),svg=$('#psvg');
  const B=[[1,'CA',5,4.5],[2,'WO',5,5],[3,'US',5,4],[4,'WO',4,4],[5,'US',4,2],[6,'EP',3,5],[7,'EP',3,5],[8,'EP',3,4],[9,'CA',3,5],[10,'EP',2,5],[11,'EP',2,5],[12,'EP',2,4],[13,'EP',2,4],[14,'US',2,5],[15,'EP',3,5],[16,'EP',2,4],[17,'EP',3,3],[18,'WO',2,4],[19,'EP',3,5],[20,'EP',3,5]];
  const col={EP:'#c35fae',US:'#ffa300',WO:'#00ab9a',CA:'#e94f35'};
  const REF=['CA3207620 A1','WO2014145266 A1','US9532886 B2','WO2023244999 A2','US20210177628 A1','EP3427702 B1','EP2632392 B1','EP3128958 B1','CA3031146 A1','EP2522311 B1','EP3530239 B1','EP2306938 B1','EP2538891 B1','US8900326 B2','EP1976463 B1','EP3342376 B1','EP3954341 B1','WO2022038481 A1','EP3288504 B1','EP2990014 B1'];
- const DES=['Prothèse monobloc du manchon au pied, imprimable en polymère, forme et raideur personnalisées par workflow numérique.','Pied, talon et « tendons » imprimés d\'un seul bloc pour amortir le talon et redonner de l\'énergie à la poussée.','Talon-ressort cylindrique creux imprimé pour amortir le choc tout en gardant un pied monobloc.','Pied sur mesure dont la forme est optimisée selon la manière de marcher de la personne.','Coque de pied lattice imprimée 3D avec chambre d\'air qui crée un vide pour mieux tenir l\'emboîture.','Pied à plusieurs lames élastiques articulées, raideur réglable et retour d\'énergie amélioré.','Plusieurs lames articulées qui donnent une rigidité variable et plus de stabilité.','Éléments flexibles amovibles qu\'on peut changer pour régler la souplesse.','Lame qui remonte le long de la jambe, raideur réglable sans outil dans très peu d\'espace.','Pied ESAR moderne : éléments flexibles qui absorbent l\'impact puis restituent l\'énergie à la poussée.','Cheville en U et lame sous le pied, qui séparent flexion de cheville et énergie de la plante.','Semelle interne élastique qui guide le déroulé du pas et autorise un mouvement latéral contrôlé.','Avant-pied en lame courbe fendue en deux branches pour mieux suivre les virages et le terrain.','Amortisseur gainé en deux parties pour régler finement le couple confort / dynamisme.','Pied motorisé : capteurs et contrôle pour adapter la flexion de cheville selon la phase de marche.','Mécanisme de cheville qui aligne automatiquement le pied avec le sol pour plus de stabilité.','Talon et cheville à hauteur réglable, pour s\'adapter à différentes hauteurs de chaussures.','Pied modulaire avec adaptateurs pour centre de gravité, rotation, dureté, et passage enfant vers adulte.','Quille rigide et ressort interne pour un retour d\'énergie plus progressif.','Cheville élastique et lame plantaire, séparant flexion de cheville et énergie de la plante.'];
+ const DES=['Prothèse monobloc du manchon au pied, imprimable en polymère, forme et raideur personnalisées par workflow numérique.','Pied, talon et « tendons » imprimés d\'un seul bloc pour amortir le talon et redonner de l\'énergie à la poussée.','Talon-ressort cylindrique creux imprimé pour amortir le choc tout en gardant un pied monobloc.','Pied sur mesure dont la forme est optimisée selon la manière de marcher de la personne.','Coque de pied lattice imprimée 3D avec chambre d\'air qui crée un vide pour mieux tenir l\'emboîture.','Pied à plusieurs lames élastiques articulées, raideur réglable et retour d\'énergie amélioré.','Plusieurs lames articulées qui donnent une rigidité variable et plus de stabilité.','Éléments flexibles amovibles interchangeables pour régler la souplesse.','Lame qui remonte le long de la jambe, raideur réglable sans outil dans très peu d\'espace.','Pied ESAR moderne : éléments flexibles qui absorbent l\'impact puis restituent l\'énergie à la poussée.','Cheville en U et lame sous le pied, qui séparent flexion de cheville et énergie de la plante.','Semelle interne élastique qui guide le déroulé du pas et autorise un mouvement latéral contrôlé.','Avant-pied en lame courbe fendue en deux branches pour mieux suivre les virages et le terrain.','Amortisseur gainé en deux parties pour régler finement le couple confort / dynamisme.','Pied motorisé : capteurs et contrôle pour adapter la flexion de cheville selon la phase de marche.','Mécanisme de cheville qui aligne automatiquement le pied avec le sol pour plus de stabilité.','Talon et cheville à hauteur réglable, pour s\'adapter à différentes hauteurs de chaussures.','Pied modulaire avec adaptateurs pour centre de gravité, rotation, dureté, et passage enfant vers adulte.','Quille rigide et ressort interne pour un retour d\'énergie plus progressif.','Cheville élastique et lame plantaire, séparant flexion de cheville et énergie de la plante.'];
  const SX=[['pied','standard'],['réglages,','pièces à changer'],['très','personnalisable'],['workflow numérique,','impression partielle'],['imprimé en 3D','sur mesure']],SY=[['esthétique,','coque'],['confort,','suspension'],['maintien de','la prothèse'],['flexibilité,','terrain'],['restitution','d\'énergie']];const J=a=>a.join(' ');
  const X=x=>80+(x-.5)/5*520,Y=y=>500-(y-.5)/5*460;const seen={};
  const pts=B.map(b=>{const k=b[2]+'_'+b[3];const n=seen[k]=(seen[k]||0)+1;const a=n*2.39996,r=n>1?Math.sqrt(n)*11:0;return{b,x:X(b[2])+r*Math.cos(a),y:Y(b[3])+r*Math.sin(a)}});
@@ -1229,7 +1216,7 @@ safe(()=>{const sec=$('#brevets'),svg=$('#psvg');
  g+=`<g id="pus" opacity="0"><circle cx="${X(4.75)}" cy="${Y(4.75)}" r="15" fill="none" stroke="#fff" stroke-width="2"/><path d="M${X(4.75)} ${Y(4.75)-8} l2.4 5 5.4 .6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#fff"/><text class="lb" x="${X(4.75)-20}" y="${Y(4.75)+34}" text-anchor="end" style="font-size:13px">Notre pied : autre architecture</text></g>`;
  svg.innerHTML=g;
  const card=document.createElement('div');card.id='pcard';$('#pstage').appendChild(card);
- const show=i=>{const b=B[i],id=REF[i].replace(/ /g,'');card.innerHTML=`<button type="button" aria-label="Fermer">×</button><small style="color:${col[b[1]]}">Brevet ${b[0]} · ${b[1]}</small><b>${REF[i]}</b>${i===17?'':`<figure class="pfig" data-zoom="media/brevets/${id}.jpg"><img loading="lazy" decoding="async" src="media/brevets/${id}.jpg" alt="Figure du brevet ${REF[i]}"></figure>`}<span>${DES[i]}</span><div class="sc"><i>Fonction ${b[3]}/5 · ${J(SY[Math.round(b[3])-1])}</i><i>Personnalisation ${b[2]}/5 · ${J(SX[b[2]-1])}</i></div>`;card.classList.add('on');svg.querySelectorAll('.pp').forEach(e=>e.classList.toggle('sel',+e.dataset.i===i))};
+ const show=i=>{const b=B[i],id=REF[i].replace(/ /g,'');card.innerHTML=`<button type="button" aria-label="Fermer">×</button><small style="color:${col[b[1]]}">Brevet ${b[0]} · ${b[1]}</small><b>${REF[i]}</b>${[3,17].includes(i)?'':`<figure class="pfig" data-zoom="media/brevets/${id}.jpg"><img loading="lazy" decoding="async" src="media/brevets/${id}.jpg" alt="Figure du brevet ${REF[i]}"></figure>`}<span>${DES[i]}</span><div class="sc"><i>Fonction ${b[3]%1?Math.floor(b[3])+' à '+Math.ceil(b[3]):b[3]} sur 5 · ${J(SY[Math.round(b[3])-1])}</i><i>Personnalisation ${b[2]} sur 5 · ${J(SX[b[2]-1])}</i></div>`;card.classList.add('on');svg.querySelectorAll('.pp').forEach(e=>e.classList.toggle('sel',+e.dataset.i===i))};
  svg.addEventListener('mousedown',e=>{if(e.target.closest('.pp'))e.preventDefault()});svg.addEventListener('click',e=>{const g=e.target.closest('.pp');if(g)show(+g.dataset.i)});svg.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.pp');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}});
  card.addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){card.classList.remove('on');svg.querySelectorAll('.pp').forEach(x=>x.classList.remove('sel'))}});
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){svg.querySelectorAll('.pp circle').forEach((c,i)=>c.style.animationDelay=(i*40)+'ms');svg.classList.add('pop');o.disconnect()}},{threshold:.3}).observe(svg);
@@ -1248,9 +1235,9 @@ safe(()=>{const sec=$('#ctx'),svg=$('#bal');
   <g id="pl"><line x1="120" y1="292" x2="120" y2="360" stroke="#a593a2" stroke-width="2"/><path d="M60 360 Q120 400 180 360Z" fill="#80276C"/><text class="t" x="120" y="430" text-anchor="middle">Rigidité</text><text x="120" y="454" text-anchor="middle">la stabilité</text></g>
   <g id="pr"><line x1="520" y1="292" x2="520" y2="360" stroke="#a593a2" stroke-width="2"/><path d="M460 360 Q520 400 580 360Z" fill="#00ab9a"/><text class="t" x="520" y="430" text-anchor="middle">Souplesse</text><text x="520" y="454" text-anchor="middle">l'énergie restituée</text></g></g></g>
  <g id="bt" opacity="0"><text class="v" id="bv" x="320" y="120" text-anchor="middle"></text><text id="bs" x="320" y="152" text-anchor="middle"></text></g>
- <g id="kids" opacity="1">${[0,1,2].map(i=>`<g transform="translate(${200+i*120},130)"><circle cx="0" cy="-40" r="16" fill="#efe4ec"/><rect x="-14" y="-22" width="28" height="44" rx="10" fill="#efe4ec"/><rect x="-12" y="22" width="9" height="40" rx="4" fill="#80276C"/><rect x="3" y="22" width="9" height="${i==1?26:40}" rx="4" fill="#80276C"/>${i==1?'<rect x="6" y="48" width="3" height="14" fill="#c9c4cf"/><path d="M2 62 L22 62 L22 58 L8 58Z" fill="#ffa300"/>':''}</g>`).join('')}<text x="320" y="230" text-anchor="middle">Refait tous les 6 mois, au rythme de la croissance</text></g>`;
+ <g id="kids" opacity="1">${[0,1,2].map(i=>`<g transform="translate(${200+i*120},130)"><circle cx="0" cy="-40" r="16" fill="#efe4ec"/><rect x="-14" y="-22" width="28" height="44" rx="10" fill="#efe4ec"/><rect x="-12" y="22" width="9" height="40" rx="4" fill="#80276C"/><rect x="3" y="22" width="9" height="${i==1?26:40}" rx="4" fill="#80276C"/>${i==1?'<rect x="6" y="48" width="3" height="14" fill="#c9c4cf"/><path d="M2 62 L22 62 L22 58 L8 58Z" fill="#ffa300"/>':''}</g>`).join('')}<text x="320" y="230" text-anchor="middle">Refait à chaque changement de taille</text></g>`;
  const beam=svg.querySelector('#beam'),pl=svg.querySelector('#pl'),pr=svg.querySelector('#pr'),bt=svg.querySelector('#bt'),bv=svg.querySelector('#bv'),bs=svg.querySelector('#bs'),kids=svg.querySelector('#kids');let last=-1,ang=0,va=0;
- const T=[['',''],['Stable, mais inerte','pas de flexion, pas d\'énergie restituée'],['34,1 mm à 270 N','puis rupture à 297 N'],['Objectif : 23 mm · 1 080 N','obtenu : 20,8 mm à 270 N, 1 080 N sans rompre, 76,5 % d\'énergie restituée']];
+ const T=[['',''],['Stable, mais inerte','pas de flexion, pas d\'énergie restituée'],['36,3 mm à 270 N','puis rupture à 297 N'],['Objectif : 23 mm · 1 080 N','obtenu : 20,8 mm à 270 N, 1 080 N sans rompre, 76,5 % d\'énergie restituée']];
  scrolly(sec,[.25,.5,.75],(P,t)=>{const k=P<.25?0:P<.5?1:P<.75?2:3;const tgt=[0,-16,16,0][k];
   va+=(tgt-ang)*.08;va*=.86;ang+=va;beam.setAttribute('transform',`rotate(${ang.toFixed(2)} 320 292)`);const c=a=>`rotate(${(-ang).toFixed(2)} ${a} 292)`;pl.setAttribute('transform',c(120));pr.setAttribute('transform',c(520));
   kids.setAttribute('opacity',(1-SS(.2,.26,P)).toFixed(2));bt.setAttribute('opacity',SS(.24,.3,P).toFixed(2));
@@ -1352,11 +1339,14 @@ safe(()=>{const sec=$('#enfant'),cv=$('#kcv'),cx=cv.getContext('2d'),mb=$('#kmb'
  /* pieds en repère local : x vers l'avant, y vers le bas depuis la cheville (ou le haut du pied imprimé) */
  const NF=[[-.03,-.012],[-.05,.012],[-.056,.036],[-.046,.055],[.03,.052],[.12,.055],[.168,.05],[.176,.04],[.165,.032],[.11,.03],[.06,.012],[.028,-.012]];
  const PFm=PF.map(([x,y])=>[x/1000,y/1000]);const ymax=Math.max(...PFm.map(p=>p[1]));
- const contact=F=>{const yb=Math.max(...F.map(p=>p[1]));const sole=F.filter(p=>p[1]>yb-.006);return{heel:[Math.min(...sole.map(p=>p[0])),yb],ball:[Math.max(...sole.map(p=>p[0]))-.03,yb]}};
- const CN=contact(NF),CP=contact(PFm);
- const KF=(keys,p)=>{p=((p%1)+1)%1;let i=0;while(i<keys.length-2&&p>keys[i+1][0])i++;const a=keys[i],b=keys[i+1],u=clamp((p-a[0])/(b[0]-a[0]),0,1),e=u*u*(3-2*u);return a[1]+(b[1]-a[1])*e};
- const G={walk:{SL:.8,per:1.0,st:.6,lift:.05,kick:.03,H:.655,bob:.014,ang:[[0,12],[.09,0],[.42,0],[.6,-28],[.75,-12],[.9,6],[1,12]]},
-  run:{SL:1.35,per:.66,st:.36,lift:.06,kick:.17,H:.64,bob:.03,ang:[[0,6],[.06,0],[.2,0],[.36,-30],[.55,-35],[.85,2],[1,6]]}};
+ const contact=(F,tol=.006)=>{const yb=Math.max(...F.map(p=>p[1]));const sole=F.filter(p=>p[1]>yb-tol);return{heel:[Math.min(...sole.map(p=>p[0])),yb],ball:[Math.max(...sole.map(p=>p[0]))-.03,yb]}};
+ const CN=contact(NF),CP=contact(PFm,.012); /* semelle du pied imprimé en V : talon et avant-pied aux deux bouts */
+ /* spline périodique (Catmull-Rom) : la cheville ne marque plus d'arrêt à chaque clé */
+  const KF=(keys,p)=>{p=((p%1)+1)%1;const n=keys.length-1;let i=0;while(i<n-1&&p>keys[i+1][0])i++;const g=j=>{j=((j%n)+n)%n;return keys[j]},k0=g(i-1),k1=g(i),k2=g(i+1),k3=g(i+2);const t1=keys[i][0],t2=keys[i+1][0],h=t2-t1,u=clamp((p-t1)/h,0,1);
+   const dp=(a,b,da)=>{let d=b[0]-a[0];if(d<=0)d+=1;return (b[1]-a[1])/d};const m1=(dp(k0,k1)+dp(k1,k2))/2*h,m2=(dp(k1,k2)+dp(k2,k3))/2*h;const u2=u*u,u3=u2*u;
+   return (2*u3-3*u2+1)*k1[1]+(u3-2*u2+u)*m1+(-2*u3+3*u2)*k2[1]+(u3-u2)*m2};
+ const G={walk:{SL:.74,per:1.0,st:.6,lift:.05,kick:.03,H:.64,bob:.014,ang:[[0,12],[.09,0],[.42,0],[.6,-28],[.75,-12],[.9,6],[1,12]]},
+  run:{SL:1.18,per:.6,st:.36,lift:.06,kick:.17,H:.605,bob:.03,ang:[[0,6],[.06,0],[.2,0],[.36,-30],[.55,-35],[.85,2],[1,6]]}};
  let W=0,Hh=0,dpr=1;const rs=()=>{dpr=Math.min(devicePixelRatio,2);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr};new ResizeObserver(rs).observe(cv);rs();
  const MODES=['walk','run'],NAMES=['Marcher','Courir'];let mode='walk',prev='walk',blend=1,ph=0,hipX=0,last=null;
  const legS={L:{plant:null,prevP:0,toe:null},R:{plant:null,prevP:0,toe:null}};
@@ -1368,7 +1358,7 @@ safe(()=>{const sec=$('#enfant'),cv=$('#kcv'),cx=cv.getContext('2d'),mb=$('#kmb'
   const per=g('per'),SL=g('SL'),st=g('st'),v=SL/per;ph=(ph+dt/per)%1;hipX+=v*dt;
   const hipY=g('H')+g('bob')*Math.cos(4*Math.PI*(ph-(mode==='run'?st+.07:st*.45)));
   const H=[hipX,hipY];
-  const legs=['L','R'].map(s=>{const p=(ph+(s==='R'?.5:0))%1,S=legS[s],pros=s==='R',F=pros?PFm:NF,C=pros?CP:CN,L2=pros?LSP:LS;
+  const legs=['L','R'].map(s=>{const p=(ph+(s==='R'?.5:0))%1,S=legS[s],pros=s==='R',F=pros?PFm:NF,C=pros?CP:CN,L2=LS;
    const fa=(mix(KF(G[prev].ang,p),KF(G[mode].ang,p),u))*D;
    const d0=SL*st*.5-.02;
    if(S.plant===null)S.plant=hipX+d0-(p<st?v*p*per:0);
@@ -1377,17 +1367,21 @@ safe(()=>{const sec=$('#enfant'),cv=$('#kcv'),cx=cv.getContext('2d'),mb=$('#kmb'
    /* point local de la semelle qui sert de pivot */
    const loc=q=>[q[0],-q[1]];let piv,pivW;
    if(p<st){if(fa<0&&p>st*.5){piv=loc(C.ball);pivW=[S.plant+(C.ball[0]-C.heel[0]),0]}else{piv=loc(C.heel);pivW=[S.plant,0]}
-    {const hl=loc(C.heel),r1=rot([hl[0]-piv[0],hl[1]-piv[1]],fa);S.last=[pivW[0]+r1[0],pivW[1]+r1[1]]}S.toe=null}
-   else{const s2=(p-st)/(1-st),e=s2*s2*(3-2*s2);if(!S.toe){S.toe=S.last||[S.plant,0]}const nextPlant=hipX+(1-p)*per*v+d0;
-    piv=loc(C.heel);pivW=[S.toe[0]+(nextPlant-S.toe[0])*e,S.toe[1]*(1-e)+g('lift')*Math.sin(Math.PI*s2)+g('kick')*Math.sin(Math.PI*Math.min(1,s2*1.6))*(1-s2)]}
+    {const hl=loc(C.heel),r1=rot([hl[0]-piv[0],hl[1]-piv[1]],fa);const nl=[pivW[0]+r1[0],pivW[1]+r1[1]];const dP=Math.max(1e-4,dt/per);if(S.last&&S.toe===null)S.v=[(nl[0]-S.last[0])/dP*(1-st),(nl[1]-S.last[1])/dP*(1-st)];S.last=nl}S.toe=null}
+   else{const s2=(p-st)/(1-st);if(!S.toe){S.toe=S.last||[S.plant,0];const v0=S.v||[0,0];S.v0=[clamp(v0[0],-.2,1.2),clamp(v0[1],-.3,.6)]}const nextPlant=hipX+(1-p)*per*v+d0;
+    /* trajectoire d'Hermite : le pied garde l'élan de la poussée et se pose sans à-coup */
+    const P0=S.toe,P1=[nextPlant,0],V0=S.v0,V1=[.12*(nextPlant-P0[0]),-.03],u2=s2*s2,u3=u2*s2,h00=2*u3-3*u2+1,h10=u3-2*u2+s2,h01=-2*u3+3*u2,h11=u3-u2;
+    piv=loc(C.heel);pivW=[h00*P0[0]+h10*V0[0]+h01*P1[0]+h11*V1[0],Math.max(0,h00*P0[1]+h10*V0[1]+h01*P1[1]+h11*V1[1])+g('lift')*16*u2*(1-s2)*(1-s2)+g('kick')*Math.sin(Math.PI*Math.min(1,s2*1.6))*(1-s2)]}
    const A=[pivW[0]-rot(piv,fa)[0],pivW[1]-rot(piv,fa)[1]];
    const foot=F.map(q=>{const r=rot(loc(q),fa);return[A[0]+r[0],A[1]+r[1]]});
    /* cinématique inverse hanche → genou → cheville, genou vers l'avant */
-   let dx=A[0]-H[0],dy=A[1]-H[1],dd=Math.hypot(dx,dy);const md=L1+L2-1e-4;let Aa=A;if(dd>md){Aa=[H[0]+dx/dd*md,H[1]+dy/dd*md];dd=md}
+   /* cheville virtuelle : même hauteur et même recul que la cheville saine, pour une démarche symétrique */
+   const T=pros?(()=>{const r=rot([CP.heel[0]-CN.heel[0],-(CP.heel[1]-CN.heel[1])],fa);return[A[0]+r[0],A[1]+r[1]]})():A;
+   let dx=T[0]-H[0],dy=T[1]-H[1],dd=Math.hypot(dx,dy);const md=L1+L2-1e-4;let Aa=T;if(dd>md){Aa=[H[0]+dx/dd*md,H[1]+dy/dd*md];dd=md}
    const base=Math.atan2(Aa[1]-H[1],Aa[0]-H[0]),ca=clamp((L1*L1+dd*dd-L2*L2)/(2*L1*dd),-1,1),a=Math.acos(ca);
    const K=[H[0]+L1*Math.cos(base+a),H[1]+L1*Math.sin(base+a)];
    const a1=Math.atan2(K[0]-H[0],-(K[1]-H[1])),a2=Math.atan2(Aa[0]-K[0],-(Aa[1]-K[1]));
-   return{s,pros,K,A:Aa,a1,a2,foot,p}});
+   return{s,pros,K,A:pros?A:Aa,a1,a2:pros?Math.atan2(A[0]-K[0],-(A[1]-K[1])):a2,foot,p}});
   /* caméra */
   const wide=W>=760,S=Hh/(wide?.74:.72),ox=W*(wide?.7:.52),gy=Hh*(wide?.84:.86);
   const X=x=>ox+(x-hipX)*S,Y=y=>gy-y*S,P2=p=>[X(p[0]),Y(p[1])];
@@ -1475,7 +1469,7 @@ safe(()=>{
    s:[{v:[[0,1080],[48,1080]],c:C.m,d:1,w:1},{n:'Pied 1 · Abaqus plein',v:sx(FD.abq1),c:C.m,d:1},{n:'Pied 1 · essai',v:sx(FD.essai1),c:C.i,w:1.6},{n:'Avec bec · Abaqus plein',v:sx(FD.v16),c:C.a,w:2.4},{n:'Avec bec · essai 08/12',pts:sx([[19.6,270],[23,351],[35.7,1080]]),c:C.h},{n:'Cible',pts:[[23,270]],c:C.o}],
    note:'Pied 1 : CSV Abaqus et essai TAGHI_1 (1 point sur 100). Avec bec : Abaqus relevé sur capture (±3 %) et points clés de l\'essai. Ligne grise : 4F = 1 080 N.'}},
   ma:()=>({x:[-27,15],y:[-40,120],xt:[-25,-15,-5,0,5,15],yt:[-40,0,40,80,120],xl:'Angle de cheville (°) · ← plantaire | dorsale →',yl:'Moment (N·m)',unit:['°','N·m'],
-   s:[{n:'Marche humaine (adulte)',v:MA.marche,c:C.m},{n:'Prothèse du commerce',v:MA.prothese,c:'#6e5a6c',w:1.6},...MA.pied1.map((v,i)=>({n:i?null:'Pied 1 · roulements',v,c:C.i,w:1.3})),{n:'Avec bec · 4,26 N·m/° jusqu\'à 8,4°',v:[[0,0],[8.4,35.8]],c:C.a,w:4}],note:'Roulement de la version avec bec : 2,05 J stockés, 1,57 J rendus, 76,5 %.'}),
+   s:[{n:'Marche humaine (adulte)',v:MA.marche,c:C.m},{n:'Prothèse du commerce',v:MA.prothese,c:'#6e5a6c',w:1.6},...MA.pied1.map((v,i)=>({n:i?null:'Pied 1 · roulements',v,c:C.i,w:1.3})),{n:'Avec bec · 4,26 N·m/° jusqu\'à 8,4°',v:[[0,0],[8.4,35.8]],c:C.a,w:4}],note:'Roulement de la version avec bec : 2,05 J stockés, 1,57 J restitués, 76,5 %.'}),
   acv:()=>({bars:[['Lame carbone (S0)',[9.1,.1,6.5,.7],16.3],['Pied PLA (S1)',[1.3,.3,13.1,1.3],16],['PLA recyclé (S2)',[.7,.1,6.5,.1],7.5]],cols:[['#c35fae','Matières'],[C.m,'Fabrication + transport'],[C.a,'Trajets en voiture'],['#5d4a5a','Fin de vie']],note:'kg CO₂-éq par an, deux pieds par an. Hors déplacements : 9,8 → 1,0.'})};
  const draw=()=>{const cf=cfgs[key]();const W=box.clientWidth-36,H=cf.bars?(W<520?300:290):Math.max(300,Math.min(460,W*.5));svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);tgw.style.visibility=key==='fd'?'visible':'hidden';cn.textContent=cf.note;pts=[];
   if(cf.bars){const nar=W<520;const m={l:nar?0:150,r:60,t:nar?26:20};const bw=W-m.l-m.r,bh=Math.min(54,(H-60)/3-(nar?36:20));let s='';cf.bars.forEach(([n,p,t],i)=>{const y=m.t+i*(bh+(nar?44:30));let x=m.l;s+=`<text x="${nar?0:m.l-12}" y="${nar?y-8:y+bh/2+5}" text-anchor="${nar?'start':'end'}" font-size="13.5" fill="${C.i}">${n}</text>`;p.forEach((v,k)=>{const w=v/17*bw;s+=`<rect x="${x}" y="${y}" width="${Math.max(0,w-2)}" height="${bh}" rx="5" fill="${cf.cols[k][0]}"/>`;pts.push({x:x+w/2,y:y+bh/2,t:`${cf.cols[k][1]} : ${fr(v)} kg`});x+=w});s+=`<text class="tv" data-v="${t}" x="${x+10}" y="${y+bh/2+7}" font-size="20" font-weight="600" font-family="Inter Tight,Inter" fill="${C.i}">${fr(t)}</text>`});svg.innerHTML=s;lg.innerHTML=cf.cols.map(([c,n])=>`<span style="--c:${c}">${n}</span>`).join('');return}
@@ -1506,20 +1500,13 @@ safe(()=>{
  svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
 });
 
-/* ===== RECHERCHE qui s'ouvre ===== */
-safe(()=>{const s=$('#srch'),b=$('#sbtn'),i=$('#sin'),cards=[...document.querySelectorAll('#cards .card')],n=$('#nres');
- const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
- const txt=cards.map(c=>norm(c.textContent+' '+[...c.querySelectorAll('annotation')].map(a=>a.textContent).join(' ')));
- b.addEventListener('click',()=>{const o=s.classList.toggle('open');if(o)i.focus();else{i.value='';filt()}});
- const filt=()=>{const q=norm(i.value.trim());let k=0;cards.forEach((c,j)=>{const ok=!q||txt[j].includes(q);c.classList.toggle('hide',!ok);if(ok)k++});n.textContent=q?`${k} fiche${k>1?'s':''} sur ${cards.length} pour « ${i.value.trim()} »`:''};
- i.addEventListener('input',filt);i.addEventListener('keydown',e=>{if(e.key==='Escape'){i.value='';filt();s.classList.remove('open');b.focus()}});
-});
+
 
 /* ===== BILAN ===== */
-safe(()=>{const R=[['Flèche à 270 N','visé 23 mm','20,8 mm réels','Légèrement raide, −10 %','warn'],['4F sans rupture','visé 1 080 N','tenu, flèche 38,0 mm','Validé','ok'],['Énergie restituée','visé 70 %','76,5 %','Validé','ok'],['Flexion dorsale','visé 10–15°, min 8°','8,4°','Atteint','ok'],['Flexion plantaire','visé 5–8°','non mesurée (pied 1 : −7,7°)','À tester','no'],['Interface, monobloc','45 × 45, 4 M5','conforme, une pièce','Validé','ok']];
+safe(()=>{const R=[['Flèche à 270 N','visé 23 mm','20,8 mm réels','Légèrement raide, −10 %','warn'],['4F sans rupture','visé 1 080 N','tenu, flèche 38,0 mm','Validé','ok'],['Énergie restituée','visé 70 %','76,5 %','Validé','ok'],['Flexion dorsale','visé 10 à 15°, min 8°','8,4°','Atteint','ok'],['Flexion plantaire','visé 5 à 8°','non mesurée (pied 1 : −7,7°)','À tester','no'],['Interface, monobloc','45 × 45, 4 M5','conforme, une pièce','Validé','ok']];
  const st={ok:'background:rgba(0,171,154,.16);color:#2fd3c0',warn:'background:rgba(255,163,0,.14);color:#ffa300',no:'background:#2a1a29;color:#c3b2bf'};
  const ic={ok:'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#00ab9a"/><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',warn:'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#ffa300"/><path d="M8 4v5M8 11.6v.2" stroke="#140a13" stroke-width="2" stroke-linecap="round"/></svg>',no:''};
- $('#bil').innerHTML=R.map(([a,b,c,v,k])=>`<div><b>${a}</b><span>${b}</span><span>${c}</span><span class="s" style="${st[k]}">${ic[k]}${v}</span></div>`).join('')+`<p class="bnote"><b>Pourquoi 20,8 mm et pas 23 ?</b> Le pied imprimé n'est pas exactement le modèle CAO : les défauts d'impression changent les épaisseurs et le remplissage réels, donc la raideur. L'écart reste de 10 %.</p>`});
+ $('#bil').innerHTML=R.map(([a,b,c,v,k])=>`<div><b>${a}</b><span>${b}</span><span>${c}</span><span class="s" style="${st[k]}">${ic[k]}${v}</span></div>`).join('')+`<p class="bnote"><b>Pourquoi 20,8 mm et pas 23 ?</b> Cause la plus probable : le pied imprimé n'est pas exactement le modèle CAO. Les défauts d'impression changent les épaisseurs et le remplissage réels, donc la raideur. Les mesures MMT, encore à dépouiller, permettront de le confirmer. L'écart reste de 10 %.</p>`});
 }
 </script>
 </body>
