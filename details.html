@@ -242,7 +242,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
   <tr><td>Longueur, liaison</td><td class="n">L = 220 mm, a = AB = 165 mm, BD = 55 mm</td></tr>
   <tr><td>Hauteur du poteau</td><td class="n">H = BC = 110 mm</td></tr>
   <tr><td>Section</td><td class="n">rectangulaire, b = 45 mm, h variable</td></tr>
-  <tr><td>Module (imposé)</td><td class="n">E = 2 894 MPa</td></tr>
+  <tr><td>Module (fiche du PLA)</td><td class="n">E = 2 894 MPa</td></tr>
   <tr><td>Résistance</td><td class="n">3 fois le poids, σ<sub>adm</sub> = 60 MPa</td></tr>
   <tr><td>Objectif de rigidité</td><td class="n">f<sub>A</sub> ≈ 23 mm sous F</td></tr>
  </tbody></table></div>
@@ -282,7 +282,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
  <p>F′ = 270 N incliné de 15° vers la pointe, appliqué en D : moment maximal 14,3 N·m en B, 20,5 MPa sous 3F′, flèche f<sub>D</sub> = 1,29 + 0,50 = 1,8 mm. Le talon est très largement dimensionné et très raide.</p>
 
  <h3>Q7 · Validation par simulation</h3>
- <p>La première géométrie (essai N°3 : 9 / 19 / 17 mm) ne fléchissait que de 18,7 mm en simulation avec E = 2 894 MPa. Le module étant imposé, la géométrie est assouplie de 23 % là où la marge existe : la semelle (de 46,5 à 59,8 MPa) et le haut du poteau.</p>
+ <p>La première géométrie (essai N°3 : 9 / 19 / 17 mm) ne fléchissait que de 18,7 mm en simulation avec E = 2 894 MPa. Le module étant fixé par le matériau, la géométrie est assouplie de 23 % là où la marge existe : la semelle (de 46,5 à 59,8 MPa) et le haut du poteau.</p>
  <div class="tb"><table><thead><tr><th>Essai N°4 · h<sub>A</sub>/h<sub>B</sub>/h<sub>D</sub> = 7/17/7, poteau 17 → 16 mm</th><th>Flèche en A</th></tr></thead><tbody>
   <tr><td>Poutre simple</td><td class="n">26,9 mm</td></tr>
   <tr><td>Poutre à zones rigides (platine, congés, nœud)</td><td class="n">22,5 mm</td></tr>
@@ -297,8 +297,8 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
  <p class="eb">05 · Choix des matériaux et procédés · Granta EduPack</p>
  <h2>Choix du matériau.</h2>
  <div class="g2">
-  <div class="card"><h4>Oral Bloc 1 · le PLA imposé passe les critères</h4><p>100 matériaux, 6 après les limites (module, résistance, température), 4 imprimables en FDM : PLA, PET, POM, PMMA. Module du PLA 2,4 à 3,6 GPa pour 2,9 GPa visés. En service ≈ 20 MPa (59,8 ÷ 3), pour une limite de fatigue de 18 à 28,8 MPa : il passe, sans marge en fatigue.</p></div>
-  <div class="card"><h4>TP du 2 novembre · sans contrainte imposée</h4><p>Lame en flèche maximale au moindre coût, indice σ<sub>e</sub>/(E·ρ), 11 polymères entre 2 et 8 GPa. Le polyamide arrive en tête pour environ 2 €/kg ; le PLA n'est que 9e sur 11. Procédés retenus pour un prototype : frittage laser ou dépôt de fil.</p></div>
+  <div class="card"><h4>Oral Bloc 1 · le PLA passe les critères</h4><p>100 matériaux, 6 après les limites (module, résistance, température), 4 imprimables en FDM : PLA, PET, POM, PMMA. Module du PLA 2,4 à 3,6 GPa pour 2,9 GPa visés. En service ≈ 20 MPa (59,8 ÷ 3), pour une limite de fatigue de 18 à 28,8 MPa : il passe, sans marge en fatigue.</p></div>
+  <div class="card"><h4>TP du 2 novembre · pour une lame libre</h4><p>Lame en flèche maximale au moindre coût, indice σ<sub>e</sub>/(E·ρ), 11 polymères entre 2 et 8 GPa. Le polyamide arrive en tête pour environ 2 €/kg ; le PLA n'est que 9e sur 11. Procédés retenus pour un prototype : frittage laser ou dépôt de fil.</p></div>
  </div>
  <div class="g3">
   <figure><img src="media/g_se.jpg" alt="Granta : résistance en fonction du module" loading="lazy" decoding="async"><figcaption>Résistance et module.</figcaption></figure>
@@ -306,7 +306,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
   <figure><img src="media/g_prix.jpg" alt="Granta : indice de performance et prix" loading="lazy" decoding="async"><figcaption>Indice et prix.</figcaption></figure>
  </div>
  <div class="tb"><table><thead><tr><th>Rang</th><th>Polymère</th><th>σ<sub>e</sub>/(E·ρ)</th><th>Prix (€/kg)</th></tr></thead><tbody id="gr"></tbody></table></div>
- <div class="res"><p><b>Conclusion.</b> Le PLA n'est pas le meilleur matériau dans l'absolu, mais il est imposé, imprimable sur les machines de l'école et 100 % biosourcé. Le PET coûterait 1,4 €/kg de moins, soit 0,38 € par pied : l'écart est négligeable.</p></div>
+ <div class="res"><p><b>Conclusion.</b> Le PLA n'est pas le meilleur matériau dans l'absolu, mais c'est le filament le plus utilisé en impression 3D (38,6 % du chiffre d'affaires des filaments plastiques en 2025, selon Grand View Research), facile à imprimer sur les machines de l'école et 100 % biosourcé. Le PET coûterait 1,4 €/kg de moins, soit 0,38 € par pied : l'écart est négligeable.</p></div>
 </section>
 
 <!-- ============ PIED 1 ============ -->
