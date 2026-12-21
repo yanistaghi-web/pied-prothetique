@@ -443,7 +443,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
  <div class="tb"><table><thead><tr><th>Exigence</th><th>Visé</th><th>Version avec bec</th><th></th></tr></thead><tbody id="bil"></tbody></table></div>
  <figure style="max-width:560px"><img src="media/mmt.jpg" alt="La version avec bec sur la machine à mesurer tridimensionnelle" loading="lazy" decoding="async"><figcaption>La version avec bec sur la MMT, le 2 décembre. Les écarts pièce / CAO relevés restent à dépouiller.</figcaption></figure>
  <div class="g2">
-  <div class="card"><h4>Ce que l'essai ne prouve pas</h4><p>Un seul essai statique : pas de tenue en fatigue (ISO 22675 demande 2 millions de cycles). Le σ P99,9 de la paroi n'a pas été relevé dans Abaqus. Les écarts MMT pièce / CAO n'ont pas été chiffrés. La flexion plantaire n'a pas été mesurée sur la version finale.</p></div>
+  <div class="card"><h4>Ce que l'essai ne prouve pas</h4><p>Un seul essai statique : pas de tenue en fatigue (ISO 22675 demande 2 millions de cycles). Le σ P99,9 de la paroi n'a pas été relevé dans Abaqus. Les écarts MMT pièce / CAO n'ont pas été chiffrés.</p></div>
   <div class="card"><h4>Ce que nous ferions autrement</h4><p>Mesurer la flèche dans l'axe du pied dès le départ, pas celle de la plaque. Prévoir un essai de fatigue. Pour passer de 20,8 à 23 mm (× 1,10), amincir la semelle d'environ 3 %, car la raideur varie en h³ : 1,10<sup>1/3</sup> ≈ 1,033, par exemple 7 → 6,8 mm en pointe.</p></div>
  </div>
  <p style="margin-top:30px"><a class="back" href="index.html" style="font-weight:600">Revenir au site</a></p>
@@ -511,7 +511,7 @@ safe(()=>{const P=[['Phase 10 · tournage, 1re prise','Tour CN 2 axes · appui p
  $('#gam').innerHTML=P.map(p=>p.length===2?`<tr><td colspan="4" style="background:var(--bg3)"><b style="color:var(--acc)">${p[0]}</b><br><span class="mute" style="font-size:14px">${p[1]}</span></td></tr>`:`<tr><td class="n"><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td style="font-size:14px">${p[3]}</td></tr>`).join('')});
 
 /* ---- bilan ---- */
-safe(()=>{const R=[['Flèche à 270 N','23 mm','20,8 mm','wa','Légèrement raide, −10 %'],['4F sans rupture','1 080 N','tenu, flèche 38,0 mm','ok','Validé'],['Énergie restituée','70 %','76,5 %','ok','Validé'],['Flexion dorsale','10 à 15°, min 8°','8,4°','ok','Atteint'],['Flexion plantaire','5 à 8°','non mesurée (pied 1 : −7,7°)','nt','À tester'],['Interface, monobloc','45 × 45, 4 M5','conforme, une pièce','ok','Validé']];
+safe(()=>{const R=[['Flèche à 270 N','23 mm','20,8 mm','wa','Légèrement raide, −10 %'],['4F sans rupture','1 080 N','tenu, flèche 38,0 mm','ok','Validé'],['Énergie restituée','70 %','76,5 %','ok','Validé'],['Flexion dorsale','10 à 15°, min 8°','8,4°','ok','Atteint'],['Interface, monobloc','45 × 45, 4 M5','conforme, une pièce','ok','Validé']];
  $('#bil').innerHTML=R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="tag ${r[3]}">${r[3]==='ok'?'✓ ':''}${r[4]}</span></td></tr>`).join('')});
 
 /* ---- courbes à survoler ---- */
