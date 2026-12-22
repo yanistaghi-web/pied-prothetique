@@ -1,0 +1,21 @@
+© 2026 Yanis Taghi et Dorian Delcoeur. Tous droits réservés.
+
+Ce site (textes, mise en page, animations, code source, modèle 3D, photos et
+mesures du projet) est protégé par le droit d'auteur. Il est consultable en
+ligne, mais il n'est pas libre de droits.
+
+Sans accord écrit des deux auteurs, il est interdit de :
+- copier, republier ou héberger ailleurs tout ou partie du site ;
+- réutiliser son code, son design ou ses animations ;
+- le reproduire ou l'imiter, y compris à l'aide d'un outil d'intelligence
+  artificielle ;
+- l'utiliser pour de la fouille de textes et de données ou pour entraîner un
+  modèle (droits réservés, art. L122-5-3 du Code de la propriété intellectuelle).
+
+Restent permis : la consultation, l'évaluation dans le cadre scolaire et la
+courte citation avec mention des auteurs.
+
+Éléments appartenant à des tiers, exclus de cette licence : bibliothèque
+three.js (licence MIT), polices Inter et Inter Tight (SIL Open Font License),
+logos et marques (Arts et Métiers, Ansys, Dassault Systèmes, Abaqus, WENZEL,
+Quartis), graphiques issus de Granta EduPack et figures des brevets cités.
